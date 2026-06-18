@@ -1,0 +1,272 @@
+/* 小明乐园 - 星际探索大地图首页样式 */
+
+/* 宇宙星空背景容器 - 使用Google Imagen高清星空图 */
+.space-universe {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('../assets/cosmic_bg.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 繁星闪烁背景 */
+.space-stars {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+  background-size: 500px 500px, 300px 300px;
+  background-position: 0 0, 50px 80px;
+  opacity: 0.5;
+  animation: starPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+/* 流星效果 */
+.space-meteor {
+  position: absolute;
+  width: 2px;
+  height: 25px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+  opacity: 0;
+  transform: rotate(-45deg);
+  animation: meteorFall 8s linear infinite;
+  pointer-events: none;
+}
+
+.space-meteor--1 { top: 8%; left: 82%; animation-delay: 0.5s; }
+.space-meteor--2 { top: 18%; left: 28%; animation-delay: 3.5s; }
+.space-meteor--3 { top: 38%; left: 62%; animation-delay: 6s; }
+
+@keyframes meteorFall {
+  0% { transform: rotate(-45deg) translateX(0) scale(1); opacity: 0; }
+  1% { opacity: 1; }
+  8% { transform: rotate(-45deg) translateX(-180px) scale(0); opacity: 0; }
+  100% { transform: rotate(-45deg) translateX(-180px) scale(0); opacity: 0; }
+}
+
+/* 星系大地图容器 */
+.space-map {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 140px); /* 减去加高的控制底座高度 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* 星球轨道环绕带 */
+.space-orbit {
+  position: absolute;
+  border: 2px dashed rgba(108, 92, 231, 0.08);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+.space-orbit--inner { width: 420px; height: 420px; }
+.space-orbit--outer { width: 780px; height: 780px; }
+
+/* 星球通用包装器 */
+.planet-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  z-index: 10;
+}
+
+.planet-item:hover {
+  transform: scale(1.15);
+}
+
+/* 星球发光圆盘 - 使用Google Imagen生成的高清透明背景贴图 */
+.planet-sphere {
+  width: 140px;
+  height: 140px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: screen; /* 混合滤除黑色底色，保持亮光与透明层叠质感 */
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+.planet-math .planet-sphere {
+  background-image: url('../assets/planet_math.png');
+  animation-delay: 0s;
+  filter: drop-shadow(0 0 20px rgba(84, 160, 255, 0.45));
+}
+
+.planet-pinyin .planet-sphere {
+  background-image: url('../assets/planet_pinyin.png');
+  animation-delay: 1s;
+  filter: drop-shadow(0 0 20px rgba(253, 159, 67, 0.45));
+}
+
+.planet-pet .planet-sphere {
+  background-image: url('../assets/planet_pet.png');
+  animation-delay: 2s;
+  filter: drop-shadow(0 0 25px rgba(29, 209, 161, 0.5));
+}
+
+.planet-shop .planet-sphere {
+  background-image: url('../assets/planet_shop.png');
+  animation-delay: 1.5s;
+  filter: drop-shadow(0 0 20px rgba(162, 155, 254, 0.45));
+}
+
+/* 星球文字标签 */
+.planet-label {
+  margin-top: var(--space-xs);
+  background: rgba(20, 24, 26, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 16px;
+  border-radius: var(--radius-full);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* 星球在大地图的精准坐标定位 */
+.planet-math { top: 16%; left: 15%; }
+.planet-pinyin { top: 13%; right: 18%; }
+.planet-pet { bottom: 28%; left: 22%; }
+.planet-shop { bottom: 25%; right: 16%; }
+
+/* 宇宙飞船 (Space Rocket) */
+.space-rocket {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  z-index: 100;
+  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), left 1.8s cubic-bezier(0.25, 1, 0.5, 1), top 1.8s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+/* 飞船主体模型 */
+.space-rocket__body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: floatRocket 2.5s ease-in-out infinite;
+}
+
+.space-rocket__body svg {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 215, 0, 0.3));
+}
+
+/* 飞船内嵌入孩子头像 */
+.space-rocket__pilot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: white;
+  border: 1.5px solid #2e86de;
+  top: 22px;
+  left: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+
+/* 飞船推进彩虹尾焰粒子 */
+.space-rocket__rainbow-tail {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 40px;
+  background: linear-gradient(180deg, #ff7675, #ffeaa7, #55efc4, #74b9ff, rgba(162, 155, 254, 0));
+  border-radius: 6px;
+  opacity: 0.85;
+  filter: blur(1px);
+  transform-origin: top center;
+  animation: rainbowWave 0.2s linear infinite alternate;
+  display: none; /* 默认静止时隐藏 */
+}
+
+/* 飞船飞行时激活彩虹推进尾焰 */
+.space-rocket--flying .space-rocket__rainbow-tail {
+  display: block;
+}
+
+@keyframes rainbowWave {
+  0% { transform: translateX(-50%) scaleX(0.85) skewX(-4deg); height: 35px; }
+  100% { transform: translateX(-50%) scaleX(1.15) skewX(4deg); height: 50px; opacity: 1; }
+}
+
+@keyframes floatRocket {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes rotateClockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 飞船舱内全息广播 (签到弹条) */
+.checkin-broadcast {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 480px;
+  background: linear-gradient(135deg, rgba(45, 52, 54, 0.95), rgba(26, 188, 156, 0.95));
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: white;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: slideDown 0.6s cubic-bezier(0.25, 1, 0.5, 1), blinkBorder 2s ease-in-out infinite alternate;
+}
+
+@keyframes blinkBorder {
+  0% { border-color: rgba(255,255,255,0.4); }
+  100% { border-color: #f1c40f; box-shadow: 0 15px 40px rgba(241, 196, 15, 0.3); }
+}
+
+/* 手机端自适应调整 */
+@media (max-width: 767px) {
+  .planet-math { top: 8%; left: 6%; }
+  .planet-pinyin { top: 8%; right: 6%; }
+  .planet-pet { bottom: 30%; left: 6%; }
+  .planet-shop { bottom: 30%; right: 6%; }
+  .planet-sphere {
+    width: 96px;
+    height: 96px;
+  }
+  .space-map {
+    height: calc(100vh - 220px);
+  }
+}

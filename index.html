@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小明乐园 - 快乐学习每一天</title>
+  <meta name="description" content="小明乐园 - 让孩子在游戏中爱上学习，完成速算和拼音任务获得星币，领养宠物，兑换奖励！">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+
+  <!-- 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/pet.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="app">
+    <header id="app-header"></header>
+    <main id="app-main">
+      <!-- 加载动画 -->
+      <div style="display:flex;align-items:center;justify-content:center;min-height:80vh;flex-direction:column">
+        <div style="font-size:4rem;animation:bounce 1s ease-in-out infinite">🌟</div>
+        <div style="font-family:'ZCOOL KuaiLe',sans-serif;font-size:1.5rem;margin-top:16px;color:#6C5CE7">小明乐园</div>
+        <div style="color:#636E72;font-size:0.9rem;margin-top:8px">正在加载...</div>
+      </div>
+    </main>
+    <nav id="app-navbar"></nav>
+    <div id="app-modal"></div>
+    <div id="app-toast"></div>
+    <div id="app-confetti"></div>
+  </div>
+
+  <!-- 脚本 (按依赖顺序加载) -->
+  <!-- 工具层 -->
+  <script src="js/utils/constants.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <!-- 核心层 -->
+  <script src="js/store.js"></script>
+  <script src="js/router.js"></script>
+  <!-- 组件层 -->
+  <script src="js/components/header.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/confetti.js"></script>
+  <!-- 页面层 -->
+  <script src="js/pages/login.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/math.js"></script>
+  <script src="js/pages/pinyin.js"></script>
+  <script src="js/pages/pet.js"></script>
+  <script src="js/pages/shop.js"></script>
+  <script src="js/pages/achievements.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <!-- 应用入口 -->
+  <script src="js/app.js"></script>
+</body>
+</html>

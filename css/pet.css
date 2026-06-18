@@ -1,0 +1,504 @@
+/* ==================== 小明乐园 - 沉浸式太空宠物舱样式 ==================== */
+
+.pet-immersive-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  color: white;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+/* 顶部导航与选择栏 */
+.pet-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.pet-title-banner {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+.pet-capsule-selector {
+  display: flex;
+  gap: var(--space-sm);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.pet-selector-capsule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  border: 2px solid transparent;
+}
+
+.pet-selector-capsule__emoji {
+  font-size: 1.3rem;
+}
+
+.pet-selector-capsule__name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b2bec3;
+  white-space: nowrap;
+}
+
+.pet-selector-capsule--active {
+  background: var(--c-primary);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 10px rgba(108, 92, 231, 0.4);
+  transform: scale(1.05);
+}
+
+.pet-selector-capsule--active .pet-selector-capsule__name {
+  color: white;
+}
+
+/* 左右分栏容器 */
+.pet-split-container {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: var(--space-xl);
+  align-items: stretch;
+  flex: 1;
+}
+
+/* ==================== 左侧：3D胶囊展示舱 ==================== */
+.pet-capsule-display-pod {
+  background: rgba(44, 62, 80, 0.7);
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  padding: var(--space-lg);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 胶囊水晶罩 */
+.capsule-glass-container {
+  width: 100%;
+  max-width: 260px;
+  height: 280px;
+  background: radial-gradient(circle at 50% 30%, rgba(116, 185, 255, 0.25) 0%, rgba(108, 92, 231, 0.1) 70%);
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-bottom: none;
+  border-radius: 130px 130px 20px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 20px 30px rgba(255,255,255,0.2),
+    inset 0 -20px 40px rgba(108, 92, 231, 0.15),
+    0 10px 20px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 玻璃反光 */
+.glass-glare {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 41%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cabin-halo {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(162, 155, 254, 0.4) 0%, transparent 70%);
+  top: 35%;
+  animation: pulse 3s infinite alternate;
+  pointer-events: none;
+}
+
+/* 穿戴装饰品悬浮展示 */
+.pet-pod-outfits {
+  position: absolute;
+  top: 25px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  z-index: 6;
+}
+
+.worn-badge {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+/* 宠物主体精灵 */
+.pet-pod-sprite-wrapper {
+  position: relative;
+  z-index: 2;
+  margin-top: -10px;
+}
+
+.pet-pod-sprite {
+  font-size: 6.5rem;
+  display: inline-block;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+}
+
+.pet-sprite--happy {
+  animation: float 2s ease-in-out infinite alternate, bounce 1.2s ease-in-out infinite alternate;
+}
+
+.pet-sprite--hungry {
+  animation: wiggle 2.5s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+.pet-sprite--sad {
+  filter: saturate(0.4) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.6));
+  animation: float 4s ease-in-out infinite;
+}
+
+/* 投食飞入的动画 */
+.feed-fly-animation {
+  position: absolute;
+  font-size: 2.5rem;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.feed-fly-animation.fly-active {
+  animation: feedFly 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes feedFly {
+  0% { transform: translate(-50%, -100px) scale(0.2); opacity: 0; }
+  50% { transform: translate(-50%, 0) scale(1.3); opacity: 1; }
+  100% { transform: translate(-50%, 40px) scale(0); opacity: 0; }
+}
+
+/* 舱室底座 */
+.pod-pedestal {
+  width: 100%;
+  height: 36px;
+  background: linear-gradient(180deg, #7f8c8d 0%, #34495e 100%);
+  border-top: 4px solid #bdc3c7;
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  box-shadow: 
+    inset 0 2px 4px rgba(255,255,255,0.4),
+    0 5px 10px rgba(0,0,0,0.4);
+}
+
+.pedestal-glow {
+  position: absolute;
+  top: 0; left: 10%; right: 10%; height: 5px;
+  background: #74b9ff;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px #74b9ff, 0 0 20px #74b9ff;
+}
+
+/* 宠物信息控制面板 */
+.pet-info-dashboard {
+  width: 100%;
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.pet-name-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.pet-display-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: #fdcb6e;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+/* 属性面板与进度条 */
+.pet-growth-bar-wrapper {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+
+.pet-growth-label {
+  font-size: 0.75rem;
+  color: #b2bec3;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.pet-growth-val {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--c-primary-light);
+}
+
+.pet-stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.pet-stat-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 45px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.pet-stat-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #dfe6e9;
+}
+
+.pet-stat-val {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: right;
+  font-family: var(--font-display);
+}
+
+/* ==================== 右侧：飞船整备舱/背包 ==================== */
+.pet-inventory-console {
+  background: rgba(44, 62, 80, 0.75);
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  padding: var(--space-lg);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 储藏柜网格 Tab 键 */
+.console-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.console-tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  color: #b2bec3;
+}
+
+.console-tab--active {
+  background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 柜子内部网格 */
+.cabinet-grid-container {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 480px;
+  padding-right: 4px;
+}
+
+.cabinet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.cabinet-item {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cabinet-item:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--c-primary-light);
+  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2);
+}
+
+.cabinet-item--worn {
+  border-color: var(--c-secondary);
+  background: rgba(0, 184, 148, 0.12);
+}
+
+.cabinet-item__emoji {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+  margin-bottom: 4px;
+}
+
+.cabinet-item__name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: white;
+}
+
+.cabinet-item__effect {
+  font-size: 0.72rem;
+  color: var(--c-secondary-light);
+  font-weight: 600;
+}
+
+.cabinet-item--outfit .cabinet-item__effect {
+  color: #fdcb6e;
+}
+
+.cabinet-item__badge {
+  font-size: 0.7rem;
+  color: #b2bec3;
+  margin-bottom: 6px;
+}
+
+.cabinet-item__btn {
+  width: 100%;
+  min-height: 32px !important;
+  height: 32px;
+  padding: 0 var(--space-md);
+  font-size: 0.8rem;
+  border-radius: var(--radius-full);
+}
+
+/* 空柜子 */
+.cabinet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-md);
+  text-align: center;
+  gap: var(--space-md);
+  color: #b2bec3;
+}
+
+.cabinet-empty__icon {
+  font-size: 3.5rem;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.cabinet-empty__text {
+  font-size: 0.9rem;
+  max-width: 200px;
+  line-height: 1.5;
+}
+
+/* 空舱体全屏 */
+.pet-empty-cabin {
+  background: rgba(44, 62, 80, 0.75);
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  padding: var(--space-2xl) var(--space-lg);
+  max-width: 500px;
+  margin: 10vh auto;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pet-empty-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 900px) {
+  .pet-split-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  .pet-top-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pet-capsule-selector {
+    justify-content: flex-start;
+  }
+  .cabinet-grid {
+    grid-template-columns: 1fr;
+  }
+}

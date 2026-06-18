@@ -1,0 +1,1151 @@
+/* ==================== 小明乐园 - 沉浸式太空页面样式 ==================== */
+/* 包含：奖励商店、荣誉殿堂、个人中心、3D密码锁、家长管理面板 */
+
+/* ==================== 1. 奖励商店页 ==================== */
+.shop-immersive-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  color: white;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+.shop-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.shop-title-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.shop-title-main {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: #fdcb6e;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+.shop-title-sub {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  margin-top: 2px;
+}
+
+/* 发光星星罐位置微调 */
+.shop-top-nav .star-jar-wrapper {
+  transform: scale(0.9);
+}
+
+.shop-top-nav .star-jar__value {
+  font-size: 0.85rem;
+  padding: 3px 12px;
+  background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+  color: #2c3e50;
+  font-weight: 800;
+}
+
+/* 货架柜台 */
+.shop-shelves-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  background: rgba(44, 62, 80, 0.7);
+  border: 3px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,0.4),
+    inset 0 0 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 货架控制 Tab */
+.shop-tabs-immersive {
+  display: flex;
+  gap: var(--space-sm);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.shop-tab-immersive {
+  flex-shrink: 0;
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: #b2bec3;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  border: 2px solid transparent;
+}
+
+.shop-tab-immersive--active {
+  background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.45);
+  transform: scale(1.03);
+}
+
+/* 商品大格栅 */
+.shop-shelves-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+/* 3D 商品卡片 */
+.shop-item-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-bounce);
+  overflow: hidden;
+}
+
+.shop-item-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--c-primary-light);
+  background: rgba(255,255,255,0.12);
+}
+
+.shop-item-card--soldout {
+  opacity: 0.6;
+}
+
+.shop-item-card__sold-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--c-secondary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 品质发光底色变体 */
+.item-common {
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.05);
+}
+.item-rare {
+  border-color: rgba(116, 185, 255, 0.3);
+  box-shadow: 
+    inset 0 0 20px rgba(116, 185, 255, 0.1),
+    0 4px 15px rgba(0,0,0,0.2);
+}
+.item-rare:hover {
+  border-color: var(--c-accent-blue);
+  box-shadow: 
+    inset 0 0 25px rgba(116, 185, 255, 0.15),
+    0 8px 25px rgba(116, 185, 255, 0.25);
+}
+.item-legendary {
+  border-color: rgba(253, 203, 110, 0.3);
+  box-shadow: 
+    inset 0 0 20px rgba(253, 203, 110, 0.1),
+    0 4px 15px rgba(0,0,0,0.2);
+}
+.item-legendary:hover {
+  border-color: var(--c-accent-yellow);
+  box-shadow: 
+    inset 0 0 25px rgba(253, 203, 110, 0.2),
+    0 8px 30px rgba(253, 203, 110, 0.35);
+}
+
+/* 商品 Emoji 浮空效果 */
+.shop-item-card__emoji-box {
+  position: relative;
+  margin-bottom: var(--space-md);
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop-item-card__emoji {
+  font-size: 3.8rem;
+  z-index: 2;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+.shop-item-card__shadow {
+  position: absolute;
+  width: 50px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-full);
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(2px);
+  z-index: 1;
+  animation: pulse 2.5s ease-in-out infinite alternate;
+}
+
+.shop-item-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.shop-item-card__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.shop-item-card__desc {
+  font-size: 0.72rem;
+  color: #b2bec3;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.shop-item-card__footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: var(--space-sm);
+}
+
+.shop-item-card__price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  color: var(--c-coin);
+  font-size: 1.1rem;
+}
+
+.price-icon {
+  font-size: 1.2rem;
+}
+
+.shop-item-card__footer button {
+  flex: 1;
+}
+
+
+/* ==================== 2. 荣誉勋章殿堂 ==================== */
+.achievements-immersive-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  color: white;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+.achievements-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.achievements-title-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.achievements-title-main {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: #fdcb6e;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+.achievements-title-sub {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  margin-top: 2px;
+}
+
+/* 进度统计面板 */
+.achievements-progress-card {
+  background: rgba(0,0,0,0.3);
+  padding: 10px 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.achievements-progress-text {
+  font-size: 0.72rem;
+  color: #b2bec3;
+  font-weight: 700;
+}
+
+.achievements-progress-bar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 240px;
+}
+
+.achievements-progress-bar-group .progress-bar {
+  flex: 1;
+  height: 14px;
+}
+
+.achievements-progress-val {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: white;
+}
+
+/* 荣誉奖杯陈列墙 */
+.achievements-wall-container {
+  background: rgba(44, 62, 80, 0.7);
+  border: 3px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,0.4),
+    inset 0 0 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.achievements-grid-immersive {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+/* 3D 奖杯卡片 */
+.achievement-cup-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: all var(--transition-bounce);
+  overflow: hidden;
+}
+
+.achievement-cup-card:hover {
+  transform: translateY(-6px);
+}
+
+/* 3D 悬浮奖座 */
+.cup-pedestal-wrapper {
+  position: relative;
+  width: 90px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.cup-emoji {
+  font-size: 3.5rem;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+  animation: float 2.2s ease-in-out infinite alternate;
+}
+
+.cup-halo {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-full);
+  top: 10px;
+  z-index: 1;
+  opacity: 0.3;
+}
+
+.cup-stand {
+  position: absolute;
+  bottom: 5px;
+  width: 56px;
+  height: 12px;
+  background: linear-gradient(180deg, #bdc3c7 0%, #7f8c8d 100%);
+  border-radius: 4px;
+  border-top: 2px solid white;
+  z-index: 2;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.cup-info {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cup-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.cup-desc {
+  font-size: 0.72rem;
+  color: #b2bec3;
+  margin-top: 4px;
+  line-height: 1.3;
+  min-height: 36px;
+}
+
+.cup-reward-pill {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(249, 202, 36, 0.12);
+  color: #f1c40f;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(241, 196, 15, 0.2);
+}
+
+/* 未激活锁定制 */
+.cup-locked {
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0.65;
+}
+.cup-locked .cup-emoji {
+  filter: grayscale(1) opacity(0.5);
+  animation: none;
+}
+.cup-locked .cup-halo {
+  display: none;
+}
+.cup-locked .cup-title {
+  color: #95a5a6;
+}
+
+/* 进度显示 */
+.achievement-card__progress {
+  width: 100%;
+  margin-top: var(--space-md);
+  background: rgba(0,0,0,0.2);
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.achievement-card__progress .progress-bar {
+  height: 8px;
+}
+
+.achievement-card__progress-text {
+  font-size: 0.68rem;
+  color: #95a5a6;
+  text-align: right;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+/* 解锁的不同色彩光晕变体 */
+.trophy-gold {
+  border-color: rgba(241, 196, 15, 0.2);
+  box-shadow: inset 0 0 25px rgba(241, 196, 15, 0.08);
+}
+.trophy-gold:hover {
+  border-color: #f1c40f;
+  box-shadow: 
+    inset 0 0 30px rgba(241, 196, 15, 0.15),
+    0 10px 30px rgba(241, 196, 15, 0.3);
+}
+.trophy-gold .cup-halo {
+  background: radial-gradient(circle, #f1c40f 0%, transparent 70%);
+  animation: pulse 1.8s infinite alternate;
+}
+.trophy-gold .cup-stand {
+  background: linear-gradient(180deg, #f1c40f 0%, #d35400 100%);
+}
+
+.trophy-silver {
+  border-color: rgba(189, 195, 199, 0.2);
+  box-shadow: inset 0 0 25px rgba(189, 195, 199, 0.08);
+}
+.trophy-silver:hover {
+  border-color: #bdc3c7;
+  box-shadow: 
+    inset 0 0 30px rgba(189, 195, 199, 0.15),
+    0 10px 30px rgba(189, 195, 199, 0.25);
+}
+.trophy-silver .cup-halo {
+  background: radial-gradient(circle, #bdc3c7 0%, transparent 70%);
+  animation: pulse 2.2s infinite alternate;
+}
+
+.trophy-bronze {
+  border-color: rgba(230, 126, 34, 0.2);
+  box-shadow: inset 0 0 25px rgba(230, 126, 34, 0.08);
+}
+.trophy-bronze:hover {
+  border-color: #e67e22;
+  box-shadow: 
+    inset 0 0 30px rgba(230, 126, 34, 0.15),
+    0 10px 30px rgba(230, 126, 34, 0.25);
+}
+.trophy-bronze .cup-halo {
+  background: radial-gradient(circle, #e67e22 0%, transparent 70%);
+  animation: pulse 2.5s infinite alternate;
+}
+.trophy-bronze .cup-stand {
+  background: linear-gradient(180deg, #e67e22 0%, #a04000 100%);
+}
+
+
+/* ==================== 3. 个人中心页 ==================== */
+.profile-immersive-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  color: white;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+.profile-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.profile-title-banner {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+/* 个人中心面板大框架 */
+.profile-dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-xl);
+  align-items: stretch;
+}
+
+/* 宇航员展示舱 */
+.astronaut-capsule-card {
+  background: rgba(44, 62, 80, 0.7);
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(255,255,255,0.15);
+  padding: var(--space-xl) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  min-height: 380px;
+}
+
+.astronaut-halo {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(108, 92, 231, 0.35) 0%, transparent 75%);
+  animation: pulse 3s infinite alternate;
+  pointer-events: none;
+}
+
+.astronaut-avatar-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, #7f8c8d 0%, #34495e 100%);
+  border: 5px solid #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 20px rgba(108, 92, 231, 0.2);
+}
+
+.astronaut-avatar-emoji {
+  font-size: 5rem;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.astronaut-glass-visor {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 50%, transparent 51%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.astronaut-details {
+  text-align: center;
+  margin-top: var(--space-lg);
+  z-index: 2;
+}
+
+.astronaut-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #fdcb6e;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.astronaut-rank-badge {
+  margin-top: 6px;
+}
+
+.astronaut-level-text {
+  font-size: 0.85rem;
+  color: #b2bec3;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* 仪表盘统计卡片 */
+.stats-panel-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.stats-grid-immersive {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.stat-dial-card {
+  background: rgba(44, 62, 80, 0.7);
+  border: 3px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stat-dial-val {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: #2ecc71;
+  text-shadow: 0 2px 5px rgba(46, 204, 113, 0.3);
+}
+
+.stat-dial-lbl {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* 签到面板 */
+.calendar-dock-panel {
+  background: rgba(44, 62, 80, 0.7);
+  border: 3px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.calendar-dock-title {
+  font-size: 0.85rem;
+  color: #b2bec3;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.calendar-bubbles-container {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.checkin-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0,0,0,0.25);
+  padding: 8px 4px;
+  border-radius: var(--radius-md);
+  min-width: 48px;
+  border: 1.5px solid transparent;
+}
+
+.checkin-bubble__day {
+  font-size: 0.65rem;
+  color: #95a5a6;
+  font-weight: 700;
+}
+
+.checkin-bubble__status {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.checkin-bubble--done {
+  background: rgba(108, 92, 231, 0.2);
+  border-color: rgba(108, 92, 231, 0.4);
+}
+
+.checkin-bubble--done .checkin-bubble__day {
+  color: var(--c-primary-light);
+}
+
+.checkin-bubble--today {
+  border-color: #fdcb6e;
+  background: rgba(253, 203, 110, 0.1);
+  animation: pulse 2s infinite alternate;
+}
+
+.checkin-bubble--today .checkin-bubble__day {
+  color: #fdcb6e;
+}
+
+/* 底部菜单控制 */
+.profile-bottom-menu {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-sm);
+}
+
+.profile-bottom-menu button {
+  min-width: 180px;
+}
+
+
+/* ==================== 4. 3D 密码锁太空暗锁 ==================== */
+.vault-immersive-page {
+  max-width: 460px;
+  margin: 5vh auto;
+  background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+  border: 4px solid #bdc3c7;
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: 
+    inset 0 4px 0 rgba(255,255,255,0.2),
+    0 30px 60px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  color: white;
+  position: relative;
+  z-index: 10;
+}
+
+.vault-header {
+  text-align: center;
+  width: 100%;
+}
+
+.vault-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fdcb6e;
+  margin-top: var(--space-sm);
+}
+
+.vault-subtitle {
+  font-size: 0.72rem;
+  color: #b2bec3;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* 暗锁密码显示穹顶 */
+.vault-display-dome {
+  background: rgba(0,0,0,0.5);
+  border: 3px solid #7f8c8d;
+  padding: 18px 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: 
+    inset 0 2px 10px rgba(0,0,0,0.8),
+    0 0 15px rgba(0,0,0,0.2);
+}
+
+.vault-display-dome--shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.vault-indicators-row {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* 宝石密码灯 */
+.lock-gem {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: #2c3e50;
+  border: 2px solid #7f8c8d;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  transition: all 0.2s;
+}
+
+.lock-gem--glowing {
+  background: #00b894;
+  border-color: #55efc4;
+  box-shadow: 
+    0 0 12px #00b894,
+    0 0 20px #00b894;
+}
+
+.lock-gem--error {
+  background: #ff6b6b;
+  border-color: #ff8787;
+  box-shadow: 
+    0 0 12px #ff6b6b,
+    0 0 20px #ff6b6b;
+}
+
+/* 拨号键盘 */
+.vault-dialpad-container {
+  width: 100%;
+}
+
+.vault-dialpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  justify-items: center;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* 3D物理按键 */
+.vault-key {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: none;
+  box-shadow: 
+    0 6px 0 #bdc3c7,
+    inset 0 2px 4px rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.08s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vault-key:active {
+  transform: translateY(4px);
+  box-shadow: 
+    0 2px 0 #bdc3c7,
+    inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+.vault-key--meta {
+  font-size: 0.95rem;
+  background: #bdc3c7;
+  color: #34495e;
+  box-shadow: 
+    0 6px 0 #95a5a6,
+    inset 0 2px 4px rgba(255,255,255,0.4);
+}
+
+.vault-key--meta:active {
+  box-shadow: 
+    0 2px 0 #95a5a6,
+    inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+
+/* ==================== 5. 家长控制室与豌豆藤 ==================== */
+.parent-immersive-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  color: white;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+.parent-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.parent-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #fdcb6e;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+.parent-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: var(--space-xl);
+  align-items: stretch;
+}
+
+.parent-card {
+  background: rgba(44, 62, 80, 0.7);
+  border: 3px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.parent-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #dfe6e9;
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.parent-child-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.parent-child-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: rgba(0,0,0,0.2);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.parent-child-info {
+  flex: 1;
+}
+
+.parent-child-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: white;
+}
+
+.parent-child-meta {
+  font-size: 0.75rem;
+  color: #b2bec3;
+  margin-top: 2px;
+}
+
+.parent-child-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* 豌豆藤图表区 */
+.beanstalks-flex-container {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-md);
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.beanstalk-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  min-width: 130px;
+}
+
+.beanstalk-chart-wrapper {
+  background: rgba(0,0,0,0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-xs);
+  border: 1.5px dashed rgba(255,255,255,0.15);
+  width: 100%;
+  max-width: 140px;
+  display: flex;
+  justify-content: center;
+  height: 240px;
+  align-items: flex-end;
+}
+
+.beanstalk-child-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #fdcb6e;
+  margin-top: var(--space-sm);
+}
+
+.beanstalk-child-desc {
+  font-size: 0.65rem;
+  color: #b2bec3;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.empty-beanstalk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #b2bec3;
+  font-size: 0.85rem;
+}
+
+/* 豌豆藤动画效果 */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.35; }
+  100% { transform: scale(1.1); opacity: 0.55; }
+}
+
+.beanstalk-flower {
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+
+/* ==================== 6. 响应式自适应 ==================== */
+@media (max-width: 1024px) {
+  .shop-shelves-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .achievements-grid-immersive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .profile-dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .parent-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-shelves-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .achievements-grid-immersive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .profile-bottom-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .profile-bottom-menu button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-shelves-grid {
+    grid-template-columns: 1fr;
+  }
+  .achievements-grid-immersive {
+    grid-template-columns: 1fr;
+  }
+  .parent-child-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}
