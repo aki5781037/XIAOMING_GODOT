@@ -1,0 +1,265 @@
+{
+  "pack_id": "xiaoming-godot-assets-v1",
+  "generated_at_utc": "2026-06-27T04:12:18Z",
+  "logic_canvas": {
+    "width": 1440,
+    "height": 1024,
+    "aspect": "16:10"
+  },
+  "assets": [
+    {
+      "id": "moon_base_background",
+      "name": "月球基地背景底图",
+      "kind": "background",
+      "anchor": "top-left",
+      "scene_layer": "FarSpace + MoonGround",
+      "interactive": false,
+      "notes": "完整背景层；不透明。后续建议拆分星空、远景月面、前景月岩三层以形成更明显的视差。",
+      "source_render": "generated-source-renders/科幻月球景观背景.png",
+      "file": "assets/world/moon_base/moon_base_background_v1.png",
+      "source_size": [
+        1586,
+        992
+      ],
+      "output_size": [
+        1586,
+        992
+      ],
+      "output_mode": "RGB",
+      "crop_from_source": [
+        0,
+        0,
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "moon_base_dome",
+      "name": "玻璃穹顶月球基地",
+      "kind": "world-prop",
+      "anchor": "bottom-center",
+      "scene_layer": "BaseAndShip",
+      "interactive": false,
+      "notes": "透明切图；可作为中央偏后基地建筑。建议再配置独立投影节点。",
+      "source_render": "generated-source-renders/未来月球基地圆顶站.png",
+      "file": "assets/world/moon_base/base_dome_v1.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "output_size": [
+        1379,
+        796
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        27,
+        143,
+        1406,
+        939
+      ]
+    },
+    {
+      "id": "ship_yellow_idle",
+      "name": "黄色主飞船",
+      "kind": "world-prop",
+      "anchor": "bottom-center",
+      "scene_layer": "BaseAndShip",
+      "interactive": true,
+      "notes": "透明切图；主入口。Godot 中另建 ShipHotspot Area2D，不要直接依赖图片边缘点击。",
+      "source_render": "generated-source-renders/未来圆形飞船插图.png",
+      "file": "assets/world/moon_base/ship_yellow_idle_v1.png",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "output_size": [
+        1281,
+        887
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        103,
+        105,
+        1384,
+        992
+      ]
+    },
+    {
+      "id": "ship_pad_blue",
+      "name": "蓝色发光停泊坪",
+      "kind": "world-prop",
+      "anchor": "center",
+      "scene_layer": "BaseAndShip",
+      "interactive": false,
+      "notes": "透明切图；飞船放在其上方，停泊坪 Z-index 低于飞船。",
+      "source_render": "generated-source-renders/未来传送平台.png",
+      "file": "assets/world/moon_base/ship_pad_blue_v1.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        1137,
+        816
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        57,
+        231,
+        1194,
+        1047
+      ]
+    },
+    {
+      "id": "task_board",
+      "name": "任务看板 / 荣誉墙",
+      "kind": "world-prop",
+      "anchor": "bottom-center",
+      "scene_layer": "BaseAndShip",
+      "interactive": true,
+      "notes": "透明切图；中央紫色空白区域可在 Godot 使用 Control 覆盖动态任务文字。",
+      "source_render": "generated-source-renders/未来科技通知板.png",
+      "file": "assets/world/moon_base/task_board_v1.png",
+      "source_size": [
+        1086,
+        1448
+      ],
+      "output_size": [
+        1052,
+        1337
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        17,
+        57,
+        1069,
+        1394
+      ]
+    },
+    {
+      "id": "xiaoming_idle",
+      "name": "小明宇航员待机立绘",
+      "kind": "character",
+      "anchor": "bottom-center",
+      "scene_layer": "CharacterLayer",
+      "interactive": false,
+      "notes": "透明切图；第一期为静态 Sprite2D。后续需要独立 idle/walk/cheer 动作帧。",
+      "source_render": "generated-source-renders/宇航员少年形象.png",
+      "file": "assets/characters/xiaoming/xiaoming_idle_v1.png",
+      "source_size": [
+        1086,
+        1448
+      ],
+      "output_size": [
+        527,
+        1271
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        265,
+        85,
+        792,
+        1356
+      ]
+    },
+    {
+      "id": "mint_cat_idle",
+      "name": "薄荷绿太空猫待机立绘",
+      "kind": "character",
+      "anchor": "bottom-center",
+      "scene_layer": "CharacterLayer",
+      "interactive": false,
+      "notes": "透明切图；当前为无围巾版本。围巾装备暂仅有背包图标，后续需生成或绘制同尺寸穿戴版/叠层围巾。",
+      "source_render": "generated-source-renders/可爱未来风的猫咪角色.png",
+      "file": "assets/pets/mint_cat/mint_cat_idle_v1.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        763,
+        985
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        287,
+        116,
+        1050,
+        1101
+      ]
+    },
+    {
+      "id": "math_star_badge",
+      "name": "速算星章",
+      "kind": "item-icon",
+      "anchor": "center",
+      "scene_layer": "CanvasLayer / Backpack",
+      "interactive": false,
+      "notes": "透明切图；背包与结算奖励可直接使用。",
+      "source_render": "generated-source-renders/星际数学徽章.png",
+      "file": "assets/items/math_star_badge_v1.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        921,
+        957
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        170,
+        139,
+        1091,
+        1096
+      ]
+    },
+    {
+      "id": "mint_comet_scarf_icon",
+      "name": "薄荷彗星围巾图标",
+      "kind": "item-icon",
+      "anchor": "center",
+      "scene_layer": "CanvasLayer / Backpack",
+      "interactive": false,
+      "notes": "透明切图；这是背包图标，不能直接叠在猫身上作为装备贴图。",
+      "source_render": "generated-source-renders/薄荷绿星星围巾图标.png",
+      "file": "assets/items/mint_comet_scarf_icon_v1.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "output_size": [
+        904,
+        991
+      ],
+      "output_mode": "RGBA",
+      "crop_from_source": [
+        181,
+        115,
+        1085,
+        1106
+      ]
+    }
+  ],
+  "known_gaps": [
+    {
+      "asset_id": "mint_cat_scarf_worn",
+      "needed_for": "宠物围巾实际穿戴表现",
+      "recommended_output": "与 mint_cat_idle_v1.png 使用相同画布尺寸、相同 bottom-center 锚点的透明围巾叠层，或完整穿戴版宠物立绘。",
+      "current_status": "未生成；现有围巾文件仅为背包图标。"
+    },
+    {
+      "asset_id": "parallax_layers",
+      "needed_for": "明显伪 3D 景深",
+      "recommended_output": "把背景拆分为 star_sky / distant_planets / moon_ground / foreground_rocks 四张独立图。",
+      "current_status": "当前背景是单张完整底图，可先作为占位层使用。"
+    },
+    {
+      "asset_id": "character_animation_frames",
+      "needed_for": "人物与宠物待机/行走动画",
+      "recommended_output": "每个动作输出 4-8 帧或使用 Spine/骨骼绑定。",
+      "current_status": "当前人物和宠物各只有一张静态待机立绘。"
+    }
+  ]
+}

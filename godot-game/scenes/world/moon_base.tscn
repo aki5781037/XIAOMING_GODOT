@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://xiaoming_moon_base"]
+
+[ext_resource type="Script" path="res://scripts/world/moon_base.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/moon_base/moon_base_reference_default.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/moon_base/base_dome_v1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/moon_base/ship_pad_blue_v1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/moon_base/ship_yellow_idle_v1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/xiaoming/xiaoming_idle_v1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/pets/mint_cat/mint_cat_idle_v1.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/moon_base/task_board_v1.png" id="8"]
+
+[sub_resource type="RectangleShape2D" id="ShipHotspotShape"]
+size = Vector2(520, 330)
+
+[node name="MoonBase" type="Node2D"]
+script = ExtResource("1")
+
+[node name="FarSpace" type="Sprite2D" parent="."]
+position = Vector2(897.5, 438)
+texture = ExtResource("2")
+
+[node name="BaseAndShip" type="Node2D" parent="."]
+
+[node name="ShipPad" type="Sprite2D" parent="BaseAndShip"]
+visible = false
+position = Vector2(1065, 752)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("4")
+
+[node name="BaseDome" type="Sprite2D" parent="BaseAndShip"]
+visible = false
+position = Vector2(620, 548)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("3")
+
+[node name="YellowShip" type="Sprite2D" parent="BaseAndShip"]
+visible = false
+position = Vector2(1090, 590)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("5")
+
+[node name="ShipHotspot" type="Area2D" parent="BaseAndShip"]
+position = Vector2(1320, 476)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseAndShip/ShipHotspot"]
+shape = SubResource("ShipHotspotShape")
+
+[node name="CharacterLayer" type="Node2D" parent="."]
+
+[node name="TaskBoardArt" type="Sprite2D" parent="CharacterLayer"]
+visible = false
+position = Vector2(185, 495)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("8")
+
+[node name="Xiaoming" type="Sprite2D" parent="CharacterLayer"]
+visible = false
+position = Vector2(515, 760)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("6")
+
+[node name="MintCat" type="Sprite2D" parent="CharacterLayer"]
+visible = false
+position = Vector2(675, 780)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("7")
+
+[node name="UI" type="CanvasLayer" parent="."]

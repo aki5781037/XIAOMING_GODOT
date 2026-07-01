@@ -1,0 +1,2567 @@
+{
+  "pack_version": "v2",
+  "root": "xiaoming-playground/visual design/godot-assets-v2",
+  "logical_canvas": "1440x1024",
+  "assets": [
+    {
+      "id": "common.characters.xiaoming.xiaoming_idle",
+      "name_cn": "小明站立",
+      "path": "assets/common/characters/xiaoming/xiaoming_idle.png",
+      "source_atlas": "common",
+      "source_box": [
+        25,
+        65,
+        280,
+        555
+      ],
+      "size_px": [
+        203,
+        442
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.characters.xiaoming.xiaoming_wave",
+      "name_cn": "小明招手",
+      "path": "assets/common/characters/xiaoming/xiaoming_wave.png",
+      "source_atlas": "common",
+      "source_box": [
+        295,
+        65,
+        570,
+        555
+      ],
+      "size_px": [
+        236,
+        428
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.pets.mint_cat.mint_cat_stand",
+      "name_cn": "薄荷猫站立",
+      "path": "assets/common/pets/mint_cat/mint_cat_stand.png",
+      "source_atlas": "common",
+      "source_box": [
+        545,
+        115,
+        895,
+        535
+      ],
+      "size_px": [
+        303,
+        323
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.pets.mint_cat.mint_cat_sit",
+      "name_cn": "薄荷猫坐姿",
+      "path": "assets/common/pets/mint_cat/mint_cat_sit.png",
+      "source_atlas": "common",
+      "source_box": [
+        895,
+        120,
+        1140,
+        535
+      ],
+      "size_px": [
+        214,
+        337
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.icons.math_star_badge",
+      "name_cn": "数学星章",
+      "path": "assets/common/icons/math_star_badge.png",
+      "source_atlas": "common",
+      "source_box": [
+        1130,
+        130,
+        1445,
+        520
+      ],
+      "size_px": [
+        285,
+        300
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.items.mint_comet_collar",
+      "name_cn": "薄荷彗星围巾/项圈图标",
+      "path": "assets/common/items/mint_comet_collar.png",
+      "source_atlas": "common",
+      "source_box": [
+        10,
+        575,
+        305,
+        790
+      ],
+      "size_px": [
+        248,
+        162
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.icons.star_coin",
+      "name_cn": "星币图标",
+      "path": "assets/common/icons/star_coin.png",
+      "source_atlas": "common",
+      "source_box": [
+        300,
+        570,
+        515,
+        800
+      ],
+      "size_px": [
+        179,
+        183
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.ui.buttons.button_primary_blue",
+      "name_cn": "通用蓝色主按钮",
+      "path": "assets/common/ui/buttons/button_primary_blue.png",
+      "source_atlas": "common",
+      "source_box": [
+        505,
+        590,
+        850,
+        770
+      ],
+      "size_px": [
+        305,
+        148
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.ui.buttons.button_secondary_purple",
+      "name_cn": "通用紫色次按钮",
+      "path": "assets/common/ui/buttons/button_secondary_purple.png",
+      "source_atlas": "common",
+      "source_box": [
+        840,
+        590,
+        1135,
+        770
+      ],
+      "size_px": [
+        274,
+        142
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.ui.icons.icon_backpack",
+      "name_cn": "背包图标",
+      "path": "assets/common/ui/icons/icon_backpack.png",
+      "source_atlas": "common",
+      "source_box": [
+        1160,
+        560,
+        1445,
+        815
+      ],
+      "size_px": [
+        230,
+        223
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.ui.hud.hud_coin_bar",
+      "name_cn": "HUD 星币栏",
+      "path": "assets/common/ui/hud/hud_coin_bar.png",
+      "source_atlas": "common",
+      "source_box": [
+        40,
+        820,
+        560,
+        1015
+      ],
+      "size_px": [
+        439,
+        144
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.vfx.sparkles.sparkle_gold",
+      "name_cn": "金色星星特效",
+      "path": "assets/common/vfx/sparkles/sparkle_gold.png",
+      "source_atlas": "common",
+      "source_box": [
+        610,
+        820,
+        780,
+        1010
+      ],
+      "size_px": [
+        135,
+        125
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.vfx.sparkles.sparkle_blue",
+      "name_cn": "蓝色星星特效",
+      "path": "assets/common/vfx/sparkles/sparkle_blue.png",
+      "source_atlas": "common",
+      "source_box": [
+        790,
+        820,
+        895,
+        1010
+      ],
+      "size_px": [
+        71,
+        78
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.vfx.sparkles.sparkle_purple",
+      "name_cn": "紫色星星特效",
+      "path": "assets/common/vfx/sparkles/sparkle_purple.png",
+      "source_atlas": "common",
+      "source_box": [
+        910,
+        820,
+        1055,
+        1010
+      ],
+      "size_px": [
+        116,
+        103
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.vfx.sparkles.sparkle_mint",
+      "name_cn": "薄荷星星特效",
+      "path": "assets/common/vfx/sparkles/sparkle_mint.png",
+      "source_atlas": "common",
+      "source_box": [
+        1060,
+        820,
+        1205,
+        1010
+      ],
+      "size_px": [
+        129,
+        87
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "common.vfx.sparkles.sparkle_cyan",
+      "name_cn": "青色星星特效",
+      "path": "assets/common/vfx/sparkles/sparkle_cyan.png",
+      "source_atlas": "common",
+      "source_box": [
+        1200,
+        820,
+        1400,
+        1010
+      ],
+      "size_px": [
+        150,
+        84
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.backgrounds.space_far",
+      "name_cn": "星空远景背景层",
+      "path": "assets/world/moon_base/backgrounds/space_far.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        30,
+        70,
+        585,
+        360
+      ],
+      "size_px": [
+        555,
+        290
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": "Transparent rounded background tile; use Parallax2D far layer."
+    },
+    {
+      "id": "world.moon_base.backgrounds.moon_ground_mid",
+      "name_cn": "月面地表中景层",
+      "path": "assets/world/moon_base/backgrounds/moon_ground_mid.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        25,
+        370,
+        585,
+        600
+      ],
+      "size_px": [
+        555,
+        207
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": "Transparent rounded background tile; use Parallax2D mid layer."
+    },
+    {
+      "id": "world.moon_base.props.moon_base_dome",
+      "name_cn": "月球基地主建筑",
+      "path": "assets/world/moon_base/props/moon_base_dome.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        555,
+        55,
+        1060,
+        405
+      ],
+      "size_px": [
+        474,
+        308
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.props.ship_yellow_idle",
+      "name_cn": "黄色飞船主入口",
+      "path": "assets/world/moon_base/props/ship_yellow_idle.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        1060,
+        105,
+        1440,
+        400
+      ],
+      "size_px": [
+        322,
+        237
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.props.ship_pad_blue",
+      "name_cn": "蓝色发光停泊坪",
+      "path": "assets/world/moon_base/props/ship_pad_blue.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        945,
+        410,
+        1435,
+        630
+      ],
+      "size_px": [
+        420,
+        186
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.props.honor_board",
+      "name_cn": "左侧荣誉墙/任务看板",
+      "path": "assets/world/moon_base/props/honor_board.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        15,
+        605,
+        355,
+        1030
+      ],
+      "size_px": [
+        305,
+        412
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.props.foreground_rocks_crystals",
+      "name_cn": "月面岩石与紫水晶簇",
+      "path": "assets/world/moon_base/props/foreground_rocks_crystals.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        345,
+        650,
+        665,
+        1030
+      ],
+      "size_px": [
+        320,
+        285
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.props.supply_station",
+      "name_cn": "补给小站",
+      "path": "assets/world/moon_base/props/supply_station.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        655,
+        575,
+        925,
+        1030
+      ],
+      "size_px": [
+        234,
+        401
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.characters.xiaoming_mintcat_pair",
+      "name_cn": "小明与薄荷猫组合前景",
+      "path": "assets/world/moon_base/characters/xiaoming_mintcat_pair.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        920,
+        675,
+        1185,
+        1030
+      ],
+      "size_px": [
+        245,
+        331
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.moon_base.ui.button_explore",
+      "name_cn": "去探索入口按钮",
+      "path": "assets/world/moon_base/ui/button_explore.png",
+      "source_atlas": "moon_base",
+      "source_box": [
+        1130,
+        800,
+        1445,
+        1015
+      ],
+      "size_px": [
+        262,
+        138
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.panoramic_window_frame",
+      "name_cn": "舰桥全景舷窗框体",
+      "path": "assets/world/cockpit/props/panoramic_window_frame.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        10,
+        55,
+        490,
+        370
+      ],
+      "size_px": [
+        468,
+        294
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.backgrounds.space_outside",
+      "name_cn": "深紫蓝宇宙窗外背景",
+      "path": "assets/world/cockpit/backgrounds/space_outside.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        470,
+        70,
+        940,
+        370
+      ],
+      "size_px": [
+        453,
+        283
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": "Transparent rounded background tile; place behind cockpit window."
+    },
+    {
+      "id": "world.cockpit.props.planet_math_blue",
+      "name_cn": "蓝色数学星球",
+      "path": "assets/world/cockpit/props/planet_math_blue.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        960,
+        110,
+        1180,
+        370
+      ],
+      "size_px": [
+        220,
+        186
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.planet_pinyin_orange",
+      "name_cn": "橙粉拼音星球",
+      "path": "assets/world/cockpit/props/planet_pinyin_orange.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        1180,
+        110,
+        1445,
+        370
+      ],
+      "size_px": [
+        240,
+        186
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.pilot_seat",
+      "name_cn": "主驾驶座",
+      "path": "assets/world/cockpit/props/pilot_seat.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        15,
+        385,
+        265,
+        700
+      ],
+      "size_px": [
+        221,
+        292
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.copilot_seat",
+      "name_cn": "副驾驶座",
+      "path": "assets/world/cockpit/props/copilot_seat.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        260,
+        385,
+        500,
+        700
+      ],
+      "size_px": [
+        215,
+        272
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.control_console",
+      "name_cn": "圆润控制台主面板",
+      "path": "assets/world/cockpit/props/control_console.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        500,
+        410,
+        1060,
+        710
+      ],
+      "size_px": [
+        530,
+        262
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.props.task_hologram",
+      "name_cn": "中央任务推荐投影",
+      "path": "assets/world/cockpit/props/task_hologram.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        1090,
+        395,
+        1445,
+        715
+      ],
+      "size_px": [
+        303,
+        282
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.characters.xiaoming_driving",
+      "name_cn": "小明驾驶姿态",
+      "path": "assets/world/cockpit/characters/xiaoming_driving.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        10,
+        690,
+        370,
+        1030
+      ],
+      "size_px": [
+        360,
+        312
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.characters.mint_cat_copilot",
+      "name_cn": "薄荷猫副驾姿态",
+      "path": "assets/world/cockpit/characters/mint_cat_copilot.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        375,
+        690,
+        730,
+        1030
+      ],
+      "size_px": [
+        332,
+        300
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.ui.button_explore",
+      "name_cn": "去探索主按钮",
+      "path": "assets/world/cockpit/ui/button_explore.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        735,
+        790,
+        1090,
+        995
+      ],
+      "size_px": [
+        335,
+        160
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.cockpit.ui.button_return_base",
+      "name_cn": "返回基地按钮",
+      "path": "assets/world/cockpit/ui/button_return_base.png",
+      "source_atlas": "cockpit",
+      "source_box": [
+        1110,
+        790,
+        1445,
+        995
+      ],
+      "size_px": [
+        304,
+        149
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.props.math_floating_island_main",
+      "name_cn": "数学浮空岛主岛底座",
+      "path": "assets/world/math_island/props/math_floating_island_main.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        0,
+        0,
+        550,
+        430
+      ],
+      "size_px": [
+        519,
+        414
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.props.speedrun_entrance",
+      "name_cn": "速算岛入口台",
+      "path": "assets/world/math_island/props/speedrun_entrance.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        525,
+        10,
+        820,
+        410
+      ],
+      "size_px": [
+        290,
+        352
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.props.number_crystal_tree",
+      "name_cn": "数字晶体树",
+      "path": "assets/world/math_island/props/number_crystal_tree.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        800,
+        0,
+        1140,
+        410
+      ],
+      "size_px": [
+        312,
+        338
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.props.math_question_sign",
+      "name_cn": "数学题目牌",
+      "path": "assets/world/math_island/props/math_question_sign.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1120,
+        10,
+        1448,
+        400
+      ],
+      "size_px": [
+        279,
+        265
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_round",
+      "name_cn": "漂浮圆形小平台",
+      "path": "assets/world/math_island/platforms/platform_round.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        0,
+        415,
+        150,
+        550
+      ],
+      "size_px": [
+        137,
+        60
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_energy",
+      "name_cn": "漂浮能量小平台",
+      "path": "assets/world/math_island/platforms/platform_energy.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        150,
+        410,
+        315,
+        570
+      ],
+      "size_px": [
+        150,
+        111
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_crystal",
+      "name_cn": "漂浮水晶小平台",
+      "path": "assets/world/math_island/platforms/platform_crystal.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        310,
+        410,
+        490,
+        570
+      ],
+      "size_px": [
+        158,
+        154
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_rock_small",
+      "name_cn": "漂浮岩石小平台",
+      "path": "assets/world/math_island/platforms/platform_rock_small.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        0,
+        525,
+        160,
+        660
+      ],
+      "size_px": [
+        144,
+        75
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_rock_energy",
+      "name_cn": "漂浮岩石能量平台",
+      "path": "assets/world/math_island/platforms/platform_rock_energy.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        155,
+        520,
+        320,
+        660
+      ],
+      "size_px": [
+        165,
+        134
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.platforms.platform_crystal_large",
+      "name_cn": "漂浮水晶大平台",
+      "path": "assets/world/math_island/platforms/platform_crystal_large.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        300,
+        520,
+        490,
+        670
+      ],
+      "size_px": [
+        121,
+        99
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.bridges.cloud_cluster",
+      "name_cn": "云朵平台",
+      "path": "assets/world/math_island/bridges/cloud_cluster.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        470,
+        410,
+        705,
+        555
+      ],
+      "size_px": [
+        202,
+        128
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.bridges.energy_bridge_blue",
+      "name_cn": "蓝色能量桥",
+      "path": "assets/world/math_island/bridges/energy_bridge_blue.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        700,
+        410,
+        1000,
+        555
+      ],
+      "size_px": [
+        300,
+        132
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.bridges.cloud_arch_bridge",
+      "name_cn": "云朵拱桥",
+      "path": "assets/world/math_island/bridges/cloud_arch_bridge.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        470,
+        525,
+        705,
+        675
+      ],
+      "size_px": [
+        228,
+        150
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.bridges.energy_bridge_purple",
+      "name_cn": "紫色能量桥",
+      "path": "assets/world/math_island/bridges/energy_bridge_purple.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        700,
+        525,
+        1000,
+        675
+      ],
+      "size_px": [
+        300,
+        78
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.props.reward_chest",
+      "name_cn": "奖励宝箱",
+      "path": "assets/world/math_island/props/reward_chest.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        990,
+        400,
+        1155,
+        640
+      ],
+      "size_px": [
+        165,
+        167
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.icons.math_medal_large",
+      "name_cn": "数学星章大装饰",
+      "path": "assets/world/math_island/icons/math_medal_large.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1135,
+        390,
+        1280,
+        645
+      ],
+      "size_px": [
+        120,
+        156
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.icons.math_medal_small_a",
+      "name_cn": "数学星章小装饰 A",
+      "path": "assets/world/math_island/icons/math_medal_small_a.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1270,
+        395,
+        1365,
+        525
+      ],
+      "size_px": [
+        95,
+        97
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.icons.math_medal_small_b",
+      "name_cn": "数学星章小装饰 B",
+      "path": "assets/world/math_island/icons/math_medal_small_b.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1350,
+        395,
+        1448,
+        525
+      ],
+      "size_px": [
+        88,
+        97
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.icons.math_medal_small_c",
+      "name_cn": "数学星章小装饰 C",
+      "path": "assets/world/math_island/icons/math_medal_small_c.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1270,
+        510,
+        1365,
+        640
+      ],
+      "size_px": [
+        63,
+        96
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.icons.math_medal_small_d",
+      "name_cn": "数学星章小装饰 D",
+      "path": "assets/world/math_island/icons/math_medal_small_d.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1350,
+        510,
+        1448,
+        640
+      ],
+      "size_px": [
+        87,
+        93
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.xiaoming.xiaoming_think",
+      "name_cn": "小明探索姿态·思考",
+      "path": "assets/world/math_island/characters/xiaoming/xiaoming_think.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        0,
+        620,
+        180,
+        900
+      ],
+      "size_px": [
+        120,
+        229
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.xiaoming.xiaoming_run",
+      "name_cn": "小明探索姿态·奔跑",
+      "path": "assets/world/math_island/characters/xiaoming/xiaoming_run.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        165,
+        620,
+        340,
+        900
+      ],
+      "size_px": [
+        148,
+        233
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.xiaoming.xiaoming_hologram",
+      "name_cn": "小明探索姿态·全息图",
+      "path": "assets/world/math_island/characters/xiaoming/xiaoming_hologram.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        330,
+        620,
+        515,
+        900
+      ],
+      "size_px": [
+        138,
+        229
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.xiaoming.xiaoming_point",
+      "name_cn": "小明探索姿态·指向",
+      "path": "assets/world/math_island/characters/xiaoming/xiaoming_point.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        500,
+        620,
+        690,
+        900
+      ],
+      "size_px": [
+        149,
+        237
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.mint_cat.mint_cat_sit",
+      "name_cn": "薄荷猫跟随姿态·坐",
+      "path": "assets/world/math_island/characters/mint_cat/mint_cat_sit.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        690,
+        620,
+        860,
+        900
+      ],
+      "size_px": [
+        129,
+        206
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.mint_cat.mint_cat_walk",
+      "name_cn": "薄荷猫跟随姿态·走",
+      "path": "assets/world/math_island/characters/mint_cat/mint_cat_walk.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        850,
+        620,
+        1030,
+        900
+      ],
+      "size_px": [
+        149,
+        189
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.mint_cat.mint_cat_wink",
+      "name_cn": "薄荷猫跟随姿态·眨眼",
+      "path": "assets/world/math_island/characters/mint_cat/mint_cat_wink.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1020,
+        620,
+        1195,
+        900
+      ],
+      "size_px": [
+        121,
+        183
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.characters.mint_cat.mint_cat_run",
+      "name_cn": "薄荷猫跟随姿态·奔跑",
+      "path": "assets/world/math_island/characters/mint_cat/mint_cat_run.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1180,
+        620,
+        1448,
+        900
+      ],
+      "size_px": [
+        257,
+        206
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.decor.crystal_grass_purple",
+      "name_cn": "岛屿装饰·紫水晶草丛",
+      "path": "assets/world/math_island/decor/crystal_grass_purple.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        0,
+        880,
+        180,
+        1086
+      ],
+      "size_px": [
+        163,
+        128
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.decor.crystal_grass_blue",
+      "name_cn": "岛屿装饰·蓝水晶草丛",
+      "path": "assets/world/math_island/decor/crystal_grass_blue.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        175,
+        880,
+        355,
+        1086
+      ],
+      "size_px": [
+        161,
+        115
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.decor.grass_teal",
+      "name_cn": "岛屿装饰·青绿草丛",
+      "path": "assets/world/math_island/decor/grass_teal.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        350,
+        880,
+        540,
+        1086
+      ],
+      "size_px": [
+        160,
+        114
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.decor.flower_bush",
+      "name_cn": "岛屿装饰·花丛",
+      "path": "assets/world/math_island/decor/flower_bush.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        530,
+        880,
+        715,
+        1086
+      ],
+      "size_px": [
+        169,
+        114
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.locks.locked_pedestal_simple",
+      "name_cn": "锁定关卡台座·简",
+      "path": "assets/world/math_island/locks/locked_pedestal_simple.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        710,
+        870,
+        930,
+        1086
+      ],
+      "size_px": [
+        187,
+        124
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.locks.locked_pedestal_chain_a",
+      "name_cn": "锁定关卡台座·锁链 A",
+      "path": "assets/world/math_island/locks/locked_pedestal_chain_a.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        920,
+        860,
+        1195,
+        1086
+      ],
+      "size_px": [
+        205,
+        133
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.math_island.locks.locked_pedestal_chain_b",
+      "name_cn": "锁定关卡台座·锁链 B",
+      "path": "assets/world/math_island/locks/locked_pedestal_chain_b.png",
+      "source_atlas": "math_island",
+      "source_box": [
+        1180,
+        860,
+        1448,
+        1086
+      ],
+      "size_px": [
+        231,
+        145
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.props.pinyin_floating_island_main",
+      "name_cn": "拼音浮空岛主岛底座",
+      "path": "assets/world/pinyin_island/props/pinyin_floating_island_main.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        0,
+        60,
+        530,
+        600
+      ],
+      "size_px": [
+        501,
+        513
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.props.consonant_entrance",
+      "name_cn": "声母练习入口台",
+      "path": "assets/world/pinyin_island/props/consonant_entrance.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        540,
+        100,
+        840,
+        405
+      ],
+      "size_px": [
+        255,
+        250
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.props.vowel_entrance",
+      "name_cn": "韵母练习入口台",
+      "path": "assets/world/pinyin_island/props/vowel_entrance.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        830,
+        100,
+        1140,
+        405
+      ],
+      "size_px": [
+        273,
+        257
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.platforms.syllable_stepping_stones",
+      "name_cn": "拼读桥/音节踏板",
+      "path": "assets/world/pinyin_island/platforms/syllable_stepping_stones.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        1095,
+        160,
+        1448,
+        430
+      ],
+      "size_px": [
+        291,
+        184
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.decor.bubble_letters_aoe",
+      "name_cn": "拼音气泡字母 a o e",
+      "path": "assets/world/pinyin_island/decor/bubble_letters_aoe.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        500,
+        430,
+        820,
+        650
+      ],
+      "size_px": [
+        275,
+        146
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.props.pronunciation_horn",
+      "name_cn": "发音喇叭装置",
+      "path": "assets/world/pinyin_island/props/pronunciation_horn.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        815,
+        390,
+        1080,
+        675
+      ],
+      "size_px": [
+        263,
+        226
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.props.reward_chest",
+      "name_cn": "奖励宝箱",
+      "path": "assets/world/pinyin_island/props/reward_chest.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        1115,
+        420,
+        1435,
+        680
+      ],
+      "size_px": [
+        191,
+        170
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.bridges.cloud_energy_bridge",
+      "name_cn": "云朵能量桥",
+      "path": "assets/world/pinyin_island/bridges/cloud_energy_bridge.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        0,
+        675,
+        440,
+        1010
+      ],
+      "size_px": [
+        394,
+        223
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.characters.xiaoming_explore",
+      "name_cn": "小明探索姿态",
+      "path": "assets/world/pinyin_island/characters/xiaoming_explore.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        420,
+        640,
+        670,
+        1010
+      ],
+      "size_px": [
+        225,
+        327
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.characters.mint_cat_follow",
+      "name_cn": "薄荷猫跟随姿态",
+      "path": "assets/world/pinyin_island/characters/mint_cat_follow.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        660,
+        680,
+        880,
+        1015
+      ],
+      "size_px": [
+        182,
+        206
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.decor.foreground_plants_crystals",
+      "name_cn": "岛屿前景植物与晶体",
+      "path": "assets/world/pinyin_island/decor/foreground_plants_crystals.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        880,
+        680,
+        1130,
+        1010
+      ],
+      "size_px": [
+        213,
+        210
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "world.pinyin_island.locks.locked_pedestal",
+      "name_cn": "锁定关卡台座",
+      "path": "assets/world/pinyin_island/locks/locked_pedestal.png",
+      "source_atlas": "pinyin_island",
+      "source_box": [
+        1120,
+        650,
+        1448,
+        1020
+      ],
+      "size_px": [
+        241,
+        244
+      ],
+      "has_alpha": true,
+      "godot_node": "Sprite2D",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.panels.main_panel",
+      "name_cn": "数学任务主面板",
+      "path": "assets/ui/math_task/panels/main_panel.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        10,
+        25,
+        490,
+        610
+      ],
+      "size_px": [
+        425,
+        543
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.panels.question_card",
+      "name_cn": "数学题目卡片",
+      "path": "assets/ui/math_task/panels/question_card.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        510,
+        95,
+        985,
+        445
+      ],
+      "size_px": [
+        442,
+        322
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.answers.answer_6",
+      "name_cn": "答案按钮 6",
+      "path": "assets/ui/math_task/answers/answer_6.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        995,
+        120,
+        1200,
+        285
+      ],
+      "size_px": [
+        166,
+        135
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.answers.answer_7",
+      "name_cn": "答案按钮 7",
+      "path": "assets/ui/math_task/answers/answer_7.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        1190,
+        120,
+        1448,
+        285
+      ],
+      "size_px": [
+        240,
+        135
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.answers.answer_8",
+      "name_cn": "答案按钮 8",
+      "path": "assets/ui/math_task/answers/answer_8.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        995,
+        275,
+        1200,
+        455
+      ],
+      "size_px": [
+        166,
+        139
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.answers.answer_9",
+      "name_cn": "答案按钮 9",
+      "path": "assets/ui/math_task/answers/answer_9.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        1190,
+        275,
+        1448,
+        455
+      ],
+      "size_px": [
+        241,
+        139
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.hud.countdown_badge",
+      "name_cn": "倒计时徽章",
+      "path": "assets/ui/math_task/hud/countdown_badge.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        440,
+        445,
+        680,
+        700
+      ],
+      "size_px": [
+        200,
+        214
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.hud.combo_badge",
+      "name_cn": "连击徽章",
+      "path": "assets/ui/math_task/hud/combo_badge.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        680,
+        445,
+        985,
+        700
+      ],
+      "size_px": [
+        280,
+        170
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.hud.progress_star_bar",
+      "name_cn": "进度星星条",
+      "path": "assets/ui/math_task/hud/progress_star_bar.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        965,
+        480,
+        1448,
+        680
+      ],
+      "size_px": [
+        421,
+        112
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.vfx.feedback_correct",
+      "name_cn": "正确反馈特效",
+      "path": "assets/ui/math_task/vfx/feedback_correct.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        0,
+        670,
+        310,
+        1030
+      ],
+      "size_px": [
+        259,
+        269
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.vfx.feedback_wrong",
+      "name_cn": "错误反馈特效",
+      "path": "assets/ui/math_task/vfx/feedback_wrong.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        300,
+        670,
+        600,
+        1030
+      ],
+      "size_px": [
+        247,
+        249
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.icons.math_speed_medal",
+      "name_cn": "速算星章奖励图标",
+      "path": "assets/ui/math_task/icons/math_speed_medal.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        570,
+        700,
+        845,
+        1030
+      ],
+      "size_px": [
+        224,
+        234
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.icons.coin_reward",
+      "name_cn": "星币奖励图标",
+      "path": "assets/ui/math_task/icons/coin_reward.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        835,
+        700,
+        1080,
+        1030
+      ],
+      "size_px": [
+        188,
+        198
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.buttons.button_continue",
+      "name_cn": "继续按钮",
+      "path": "assets/ui/math_task/buttons/button_continue.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        1065,
+        700,
+        1448,
+        860
+      ],
+      "size_px": [
+        321,
+        114
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.math_task.buttons.button_return",
+      "name_cn": "返回按钮",
+      "path": "assets/ui/math_task/buttons/button_return.png",
+      "source_atlas": "math_task",
+      "source_box": [
+        1065,
+        840,
+        1448,
+        1030
+      ],
+      "size_px": [
+        317,
+        112
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.panels.main_panel",
+      "name_cn": "拼音任务主面板",
+      "path": "assets/ui/pinyin_task/panels/main_panel.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        10,
+        25,
+        540,
+        635
+      ],
+      "size_px": [
+        473,
+        577
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.panels.pinyin_card",
+      "name_cn": "拼音卡片",
+      "path": "assets/ui/pinyin_task/panels/pinyin_card.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        540,
+        70,
+        845,
+        480
+      ],
+      "size_px": [
+        256,
+        369
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.icons.pronunciation_button",
+      "name_cn": "发音按钮",
+      "path": "assets/ui/pinyin_task/icons/pronunciation_button.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        850,
+        115,
+        1110,
+        420
+      ],
+      "size_px": [
+        186,
+        184
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.panels.match_slot",
+      "name_cn": "连线配对槽位",
+      "path": "assets/ui/pinyin_task/panels/match_slot.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        1110,
+        90,
+        1448,
+        455
+      ],
+      "size_px": [
+        214,
+        261
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.selection.selected",
+      "name_cn": "选择按钮·选中",
+      "path": "assets/ui/pinyin_task/selection/selected.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        780,
+        440,
+        990,
+        585
+      ],
+      "size_px": [
+        166,
+        107
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.selection.default",
+      "name_cn": "选择按钮·默认",
+      "path": "assets/ui/pinyin_task/selection/default.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        985,
+        440,
+        1190,
+        585
+      ],
+      "size_px": [
+        164,
+        104
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.selection.disabled",
+      "name_cn": "选择按钮·禁用",
+      "path": "assets/ui/pinyin_task/selection/disabled.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        1180,
+        440,
+        1448,
+        585
+      ],
+      "size_px": [
+        176,
+        101
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.hud.progress_dots",
+      "name_cn": "进度圆点条",
+      "path": "assets/ui/pinyin_task/hud/progress_dots.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        0,
+        630,
+        540,
+        810
+      ],
+      "size_px": [
+        424,
+        95
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.hud.countdown_badge",
+      "name_cn": "倒计时徽章",
+      "path": "assets/ui/pinyin_task/hud/countdown_badge.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        500,
+        555,
+        770,
+        805
+      ],
+      "size_px": [
+        182,
+        227
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.vfx.feedback_correct",
+      "name_cn": "正确反馈特效",
+      "path": "assets/ui/pinyin_task/vfx/feedback_correct.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        750,
+        600,
+        1055,
+        855
+      ],
+      "size_px": [
+        271,
+        206
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.vfx.feedback_wrong",
+      "name_cn": "错误反馈特效",
+      "path": "assets/ui/pinyin_task/vfx/feedback_wrong.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        1040,
+        600,
+        1448,
+        855
+      ],
+      "size_px": [
+        307,
+        204
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.icons.coin_small",
+      "name_cn": "小型星币奖励",
+      "path": "assets/ui/pinyin_task/icons/coin_small.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        20,
+        830,
+        185,
+        1086
+      ],
+      "size_px": [
+        93,
+        102
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.icons.coin_medium",
+      "name_cn": "中型星币奖励",
+      "path": "assets/ui/pinyin_task/icons/coin_medium.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        170,
+        830,
+        350,
+        1086
+      ],
+      "size_px": [
+        120,
+        124
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.icons.coin_large",
+      "name_cn": "大型星币奖励",
+      "path": "assets/ui/pinyin_task/icons/coin_large.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        320,
+        820,
+        570,
+        1086
+      ],
+      "size_px": [
+        218,
+        191
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.buttons.button_continue",
+      "name_cn": "继续按钮",
+      "path": "assets/ui/pinyin_task/buttons/button_continue.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        555,
+        825,
+        1015,
+        1086
+      ],
+      "size_px": [
+        371,
+        127
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.pinyin_task.buttons.button_return",
+      "name_cn": "返回按钮",
+      "path": "assets/ui/pinyin_task/buttons/button_return.png",
+      "source_atlas": "pinyin_task",
+      "source_box": [
+        1000,
+        825,
+        1448,
+        1086
+      ],
+      "size_px": [
+        252,
+        111
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.panels.celebration_panel",
+      "name_cn": "结果页主庆祝面板",
+      "path": "assets/ui/result/panels/celebration_panel.png",
+      "source_atlas": "result",
+      "source_box": [
+        0,
+        35,
+        500,
+        690
+      ],
+      "size_px": [
+        440,
+        571
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.icons.rating_stars",
+      "name_cn": "三星评价组件",
+      "path": "assets/ui/result/icons/rating_stars.png",
+      "source_atlas": "result",
+      "source_box": [
+        480,
+        115,
+        835,
+        360
+      ],
+      "size_px": [
+        328,
+        151
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.icons.coin_reward",
+      "name_cn": "星币奖励图标",
+      "path": "assets/ui/result/icons/coin_reward.png",
+      "source_atlas": "result",
+      "source_box": [
+        820,
+        115,
+        1075,
+        370
+      ],
+      "size_px": [
+        221,
+        176
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.hud.experience_bar",
+      "name_cn": "经验值条",
+      "path": "assets/ui/result/hud/experience_bar.png",
+      "source_atlas": "result",
+      "source_box": [
+        1065,
+        135,
+        1448,
+        365
+      ],
+      "size_px": [
+        340,
+        97
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.icons.math_medal_reward",
+      "name_cn": "数学星章奖励图标",
+      "path": "assets/ui/result/icons/math_medal_reward.png",
+      "source_atlas": "result",
+      "source_box": [
+        480,
+        390,
+        780,
+        680
+      ],
+      "size_px": [
+        251,
+        261
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.icons.scarf_reward",
+      "name_cn": "围巾奖励图标",
+      "path": "assets/ui/result/icons/scarf_reward.png",
+      "source_atlas": "result",
+      "source_box": [
+        765,
+        390,
+        1055,
+        685
+      ],
+      "size_px": [
+        236,
+        249
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.vfx.celebration_ribbons",
+      "name_cn": "彩带星星庆祝特效",
+      "path": "assets/ui/result/vfx/celebration_ribbons.png",
+      "source_atlas": "result",
+      "source_box": [
+        1040,
+        370,
+        1448,
+        720
+      ],
+      "size_px": [
+        317,
+        265
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.buttons.button_replay",
+      "name_cn": "再玩一次按钮",
+      "path": "assets/ui/result/buttons/button_replay.png",
+      "source_atlas": "result",
+      "source_box": [
+        0,
+        760,
+        275,
+        980
+      ],
+      "size_px": [
+        227,
+        107
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.buttons.button_return_base",
+      "name_cn": "返回基地按钮",
+      "path": "assets/ui/result/buttons/button_return_base.png",
+      "source_atlas": "result",
+      "source_box": [
+        265,
+        760,
+        520,
+        980
+      ],
+      "size_px": [
+        221,
+        106
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.buttons.button_next",
+      "name_cn": "下一步按钮",
+      "path": "assets/ui/result/buttons/button_next.png",
+      "source_atlas": "result",
+      "source_box": [
+        505,
+        760,
+        755,
+        980
+      ],
+      "size_px": [
+        219,
+        106
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.hud.score_plate",
+      "name_cn": "成绩数字牌",
+      "path": "assets/ui/result/hud/score_plate.png",
+      "source_atlas": "result",
+      "source_box": [
+        745,
+        740,
+        1055,
+        985
+      ],
+      "size_px": [
+        283,
+        143
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    },
+    {
+      "id": "ui.result.panels.achievement_popup",
+      "name_cn": "成就解锁小弹窗",
+      "path": "assets/ui/result/panels/achievement_popup.png",
+      "source_atlas": "result",
+      "source_box": [
+        1035,
+        690,
+        1448,
+        1045
+      ],
+      "size_px": [
+        332,
+        251
+      ],
+      "has_alpha": true,
+      "godot_node": "TextureRect",
+      "anchor": "bottom_center",
+      "notes": ""
+    }
+  ]
+}

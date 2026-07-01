@@ -1,0 +1,1617 @@
+﻿
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..6a2412a
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1 @@
++godot-game/.godot/
+
+diff --git a/task_plan.md b/task_plan.md
+new file mode 100644
+index 0000000..6b35b58
+--- /dev/null
++++ b/task_plan.md
+@@ -0,0 +1,29 @@
++# Task Plan
++
++目标：执行 Godot 第一阶段垂直切片的阶段 A，建立可打开、可测试的独立 Godot 工程骨架。
++
++范围：只新增/维护 `godot-game/`、根目录任务状态文件和 `.ai-bridge/` 状态文件。
++
++非目标：不修改现有 `index.html`、`css/`、`js/` 网页原型；不实现完整垂直切片；不提交 Git commit。
++
++阶段：
++- A1 检查 Git 状态和 Godot CLI。
++- A2 创建 Godot 工程骨架、README 和路由测试。
++- A3 先运行失败的路由测试，再实现最小 `SceneRouter`。
++- A4 运行通过验证并更新 `.ai-bridge` 状态。
++- B1 先写 `ProfileStore.default_profile()` / JSON 存取测试，再实现 `profile_store.gd`。
++- B2 先写 `GameState.award_mission()` 测试，再实现统一奖励结算。
++- C1 先写 `ItemCatalog` 测试，再实现首期道具目录。
++- C2 先写宠物围巾装备测试，再实现 `GameState.equip_pet_item()`。
++- C3 先写背包面板测试，再实现库存过滤和围巾装备入口。
++- D1 先写世界场景加载/热点/转场目标测试，再创建三个世界场景。
++- D2 默认主场景切换到月球基地，并用无头启动验证项目可运行。
++
++验收标准：
++- `godot-game/project.godot` 存在，默认主场景为 `res://scenes/main.tscn`。
++- `godot-game/tests/test_scene_router.gd` 可用 Godot headless 执行。
++- `SceneRouter.get_scene_path("moon_base")` 返回月球基地场景路径。
++- README 记录本机 Godot 命令和测试命令。
++- 一次奖励能增加星币、经验、库存，并可从 JSON 存档重新加载。
++- 背包只显示库存数量大于 0 的道具，且能把 `mint_cat_scarf` 装备到 `mint_cat` 并保存。
++- 默认进入月球基地，基地/驾驶舱/数学岛场景可加载并暴露正确热点目标。
+
+diff --git a/progress.md b/progress.md
+new file mode 100644
+index 0000000..bd87309
+--- /dev/null
++++ b/progress.md
+@@ -0,0 +1,24 @@
++# Progress
++
++已完成：
++- 读取 `.ai-bridge/current-plan.md`。
++- 创建并切换到 `codex/godot-vertical-slice` 分支。
++- 安装 Godot 4.7 到 `C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64.exe`。
++- 创建 `godot-game/project.godot`、`scenes/main.tscn`、`autoload/scene_router.gd` 和 `tests/test_scene_router.gd`。
++- 路由测试已按 RED/GREEN 跑通。
++- 创建 `autoload/profile_store.gd` 和 `tests/test_profile_store.gd`，默认档案与 JSON 存取测试通过。
++- 创建 `autoload/game_state.gd` 和 `tests/test_game_state_rewards.gd`，统一奖励结算测试通过。
++- 创建 `data/item_catalog.gd`、`scripts/ui/backpack_panel.gd` 和阶段 C 测试。
++- 从 `xiaoming-godot-assets-v1/godot-game/` 复制本期运行时素材和资产契约到 `godot-game/`。
++- 创建 `moon_base.tscn`、`cockpit.tscn`、`math_island.tscn` 和对应 world 脚本。
++- 从 `xiaoming-godot-assets-v1/assets/` 复制驾驶舱和数学岛运行时素材。
++- `project.godot` 默认主场景已切到 `res://scenes/world/moon_base.tscn`。
++
++当前步骤：
++- 更新 `.ai-bridge` 状态和实现 diff。
++
++下一步：
++- 进入阶段 E：实现 10 题数学任务和结果页统一奖励结算。
++
++阻塞点：
++- 暂无。Godot 已可通过绝对路径运行。
+
+diff --git a/findings.md b/findings.md
+new file mode 100644
+index 0000000..3e7d751
+--- /dev/null
++++ b/findings.md
+@@ -0,0 +1,32 @@
++# Findings
++
++关键证据：
++- `git status --short --branch` 初始显示 `## main...origin/main`，并有未跟踪 `.ai-bridge/`、`docs/`、`visual design/`、`xiaoming-universe-visual-proposal/`。
++- 已切换到 `codex/godot-vertical-slice` 分支。
++- `godot`、`godot4` 等命令不在 PATH。
++- 官方 Windows 下载页显示 Godot 4.7 stable；本机安装后 `--version` 输出 `4.7.stable.official.5b4e0cb0f`。
++
++命令结果：
++- Godot 可执行文件：`C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64.exe`
++- Godot console 可执行文件：`C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe`
++- RED：`--headless --path godot-game -s res://tests/test_scene_router.gd` 因 `res://autoload/scene_router.gd` 不存在退出 1。
++- GREEN：同一测试输出 `test_scene_router: PASS`，退出 0。
++- RED：`test_profile_store.gd` 和 `test_game_state_rewards.gd` 因 `profile_store.gd` / `game_state.gd` 缺失退出 1。
++- GREEN：`test_profile_store: PASS` 和 `test_game_state_rewards: PASS`，退出 0。
++- RED：`test_item_catalog.gd` 因 `data/item_catalog.gd` 缺失退出 1；`test_game_state_pet_equipment.gd` 因 `equip_pet_item()` 缺失失败；`test_backpack_panel.gd` 因目录/脚本缺失失败。
++- GREEN：`test_item_catalog: PASS`、`test_game_state_pet_equipment: PASS`、`test_backpack_panel: PASS`，退出 0。
++- 素材来源：`xiaoming-godot-assets-v1/godot-game/assets/` 和 `xiaoming-godot-assets-v1/godot-game/docs/`。
++- RED：`test_world_scenes.gd` 因 `moon_base.tscn` 缺失退出 1；后续因默认主场景仍为 `main.tscn` 退出 1。
++- GREEN：`test_world_scenes: PASS`，并且 `--headless --path godot-game --quit-after 2` 退出 0。
++- 资源导入：新增 PNG 后运行 `--headless --path godot-game --import`，生成本地 `.godot` 导入缓存。
++
++失败尝试：
++- 大范围搜索 `Godot*.exe` 过慢，已停止。
++
++决策原因：
++- Godot 官方 Windows 包为免安装可执行文件，使用绝对路径记录在 README 和验证命令中，避免依赖 PATH。
++- Windows headless 测试使用 `Godot_v4.7-stable_win64_console.exe`；普通 exe 只输出版本头，未执行测试输出。
++- 新增 `.gitignore` 忽略 `godot-game/.godot/`，避免提交 Godot 本地缓存。
++- `GameState.award_mission()` 只在统一接口里更新 `coins`、`experience` 和 `inventory`，符合“整局结束统一结算”的后续约束。
++- 围巾素材当前只有背包图标；资产契约明确不能直接当作猫身上的穿戴贴图，因此阶段 C 只保存装备状态，后续场景用状态切换表现。
++- 世界场景使用 `Sprite2D` 和 `Area2D` 热点保持对象独立；未引用 `visual design/*.png` 或生成原稿。
+
+diff --git a/.ai-bridge/agent-status.md b/.ai-bridge/agent-status.md
+new file mode 100644
+index 0000000..f536d3f
+--- /dev/null
++++ b/.ai-bridge/agent-status.md
+@@ -0,0 +1,76 @@
++# Agent Status
++
++Updated: 2026-06-27
++
++## Current Step
++
++Stage D world scene path is complete: moon base -> cockpit -> math island.
++
++## Files Touched
++
++- `task_plan.md`
++- `progress.md`
++- `findings.md`
++- `.gitignore`
++- `godot-game/project.godot`
++- `godot-game/README.md`
++- `godot-game/autoload/profile_store.gd`
++- `godot-game/autoload/game_state.gd`
++- `godot-game/data/item_catalog.gd`
++- `godot-game/scripts/ui/backpack_panel.gd`
++- `godot-game/scripts/world/moon_base.gd`
++- `godot-game/scripts/world/cockpit.gd`
++- `godot-game/scripts/world/math_island.gd`
++- `godot-game/assets/`
++- `godot-game/docs/asset-contract.md`
++- `godot-game/docs/asset-manifest.json`
++- `godot-game/autoload/scene_router.gd`
++- `godot-game/scenes/main.tscn`
++- `godot-game/scenes/world/moon_base.tscn`
++- `godot-game/scenes/world/cockpit.tscn`
++- `godot-game/scenes/world/math_island.tscn`
++- `godot-game/tests/test_scene_router.gd`
++- `godot-game/tests/test_profile_store.gd`
++- `godot-game/tests/test_game_state_rewards.gd`
++- `godot-game/tests/test_item_catalog.gd`
++- `godot-game/tests/test_game_state_pet_equipment.gd`
++- `godot-game/tests/test_backpack_panel.gd`
++- `godot-game/tests/test_world_scenes.gd`
++- `.ai-bridge/agent-status.md`
++
++## Checks Run
++
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64.exe" --version`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_scene_router.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_profile_store.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_game_state_rewards.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_item_catalog.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_game_state_pet_equipment.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_backpack_panel.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_world_scenes.gd`
++- `& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game --quit-after 2`
++
++## Results
++
++- Godot installed locally at `C:\Users\Administrator\AppData\Local\Programs\Godot\4.7`.
++- Version verified: `4.7.stable.official.5b4e0cb0f`.
++- RED confirmed: route test failed before `scene_router.gd` existed.
++- GREEN confirmed: `test_scene_router: PASS`.
++- RED confirmed: profile/reward tests failed before `profile_store.gd` and `game_state.gd` existed.
++- GREEN confirmed: `test_profile_store: PASS` and `test_game_state_rewards: PASS`.
++- RED confirmed: Stage C tests failed before `item_catalog.gd`, `equip_pet_item()`, and `backpack_panel.gd` existed.
++- GREEN confirmed: `test_item_catalog: PASS`, `test_game_state_pet_equipment: PASS`, and `test_backpack_panel: PASS`.
++- Copied runtime assets and docs from `xiaoming-godot-assets-v1/godot-game/`.
++- RED confirmed: world scene test failed before scene files existed and before default main scene was set to moon base.
++- GREEN confirmed: `test_world_scenes: PASS`; main scene headless launch exited 0.
++- Copied cockpit and math island runtime assets from `xiaoming-godot-assets-v1/assets/`.
++
++## Blockers
++
++- None for Stage A.
++
++## Review Notes
++
++- Existing web prototype files under `index.html`, `css/`, and `js/` were not modified.
++- `generated-source-renders/` and `visual design/*.png` were not used as runtime scene references.
++- No Git commit was created because commit authorization was not requested.
+
+diff --git a/.ai-bridge/execution-log.jsonl b/.ai-bridge/execution-log.jsonl
+new file mode 100644
+index 0000000..bb20018
+--- /dev/null
++++ b/.ai-bridge/execution-log.jsonl
+@@ -0,0 +1,5 @@
++{"ts":"2026-06-27T03:57:40.788Z","event":"handoff_to_agent","agent":"codex","agent_name":"Codex","title":"小明乐园 Godot 第一阶段垂直切片方案","plan_path":".ai-bridge/current-plan.md","status_path":".ai-bridge/agent-status.md","diff_path":".ai-bridge/implementation-diff.patch"}
++{"ts":"2026-06-27T12:18:05.3247417+08:00","event":"stage_a_scaffold_complete","agent":"codex","branch":"codex/godot-vertical-slice","godot_version":"4.7.stable.official.5b4e0cb0f","test":"Godot_v4.7-stable_win64_console.exe --headless --path godot-game -s res://tests/test_scene_router.gd","result":"PASS"}
++{"ts":"2026-06-27T12:25:15.0362798+08:00","event":"stage_b_profile_rewards_complete","agent":"codex","branch":"codex/godot-vertical-slice","tests":["test_scene_router.gd","test_profile_store.gd","test_game_state_rewards.gd"],"result":"PASS"}
++{"ts":"2026-06-27T12:37:49.2863189+08:00","event":"stage_c_items_backpack_complete","agent":"codex","branch":"codex/godot-vertical-slice","asset_source":"xiaoming-godot-assets-v1/godot-game","tests":["test_scene_router.gd","test_profile_store.gd","test_game_state_rewards.gd","test_item_catalog.gd","test_game_state_pet_equipment.gd","test_backpack_panel.gd"],"result":"PASS"}
++{"ts":"2026-06-27T12:55:09.9098584+08:00","event":"stage_d_world_scenes_complete","agent":"codex","branch":"codex/godot-vertical-slice","asset_source":"xiaoming-godot-assets-v1/assets","tests":["test_scene_router.gd","test_profile_store.gd","test_game_state_rewards.gd","test_item_catalog.gd","test_game_state_pet_equipment.gd","test_backpack_panel.gd","test_world_scenes.gd"],"headless_launch":"PASS","result":"PASS"}
+
+diff --git a/godot-game/project.godot b/godot-game/project.godot
+new file mode 100644
+index 0000000..6b4e1c0
+--- /dev/null
++++ b/godot-game/project.godot
+@@ -0,0 +1,26 @@
++; Engine configuration file.
++; Prefer editing through the Godot editor when available.
++
++config_version=5
++
++[application]
++
++config/name="Xiaoming Playground Godot Slice"
++run/main_scene="res://scenes/world/moon_base.tscn"
++config/features=PackedStringArray("4.7")
++
++[autoload]
++
++ProfileStore="*res://autoload/profile_store.gd"
++GameState="*res://autoload/game_state.gd"
++SceneRouter="*res://autoload/scene_router.gd"
++
++[display]
++
++window/size/viewport_width=1440
++window/size/viewport_height=1024
++window/stretch/mode="canvas_items"
++
++[rendering]
++
++renderer/rendering_method="mobile"
+
+diff --git a/godot-game/README.md b/godot-game/README.md
+new file mode 100644
+index 0000000..cc25448
+--- /dev/null
++++ b/godot-game/README.md
+@@ -0,0 +1,61 @@
++# Xiaoming Playground Godot Slice
++
++This is the independent Godot 4.x project for the first playable vertical slice.
++
++## Local Godot Command
++
++```powershell
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64.exe" --version
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --version
++```
++
++Verified version:
++
++```text
++4.7.stable.official.5b4e0cb0f
++```
++
++## Open In Editor
++
++```powershell
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64.exe" --path godot-game
++```
++
++## Headless Tests
++
++```powershell
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_scene_router.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_profile_store.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_game_state_rewards.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_item_catalog.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_game_state_pet_equipment.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_backpack_panel.gd
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game -s res://tests/test_world_scenes.gd
++```
++
++If newly copied PNG assets fail to load in headless tests, import resources once:
++
++```powershell
++& "C:\Users\Administrator\AppData\Local\Programs\Godot\4.7\Godot_v4.7-stable_win64_console.exe" --headless --path godot-game --import
++```
++
++## Current Scope
++
++- Stage A scaffold, Stage B profile/reward foundation, Stage C item/backpack equipment foundation, and Stage D world scene path.
++- Existing web prototype files remain untouched.
++- Runtime art is placeholder-only until independent transparent assets are produced.
++
++## Implemented So Far
++
++- `SceneRouter` maps route IDs to scene paths.
++- `ProfileStore` loads, saves, deletes, and creates the default local profile.
++- `GameState.award_mission()` applies mission rewards once per call through a single settlement interface.
++- `ItemCatalog` defines the first two items: `math_star_badge` and `mint_cat_scarf`.
++- `BackpackPanel` can list owned items and equip the mint scarf to the mint cat through `GameState`.
++- `MoonBase`, `Cockpit`, and `MathIsland` scenes provide the first world path: base -> cockpit -> math island.
++
++## Asset Source
++
++Runtime assets were copied from `xiaoming-godot-assets-v1/godot-game/assets/`.
++Stage D cockpit and math island runtime assets were copied from `xiaoming-godot-assets-v1/assets/`.
++The source pack notes that `generated-source-renders/` are backup renders and must not be referenced by Godot scenes.
+
+diff --git a/godot-game/autoload/scene_router.gd b/godot-game/autoload/scene_router.gd
+new file mode 100644
+index 0000000..9691915
+--- /dev/null
++++ b/godot-game/autoload/scene_router.gd
+@@ -0,0 +1,19 @@
++extends Node
++
++const SCENE_PATHS := {
++	"moon_base": "res://scenes/world/moon_base.tscn",
++	"cockpit": "res://scenes/world/cockpit.tscn",
++	"math_island": "res://scenes/world/math_island.tscn",
++	"math_mission": "res://scenes/missions/math_mission.tscn",
++	"mission_result": "res://scenes/missions/mission_result.tscn",
++}
++
++func get_scene_path(scene_id: String) -> String:
++	return SCENE_PATHS.get(scene_id, "")
++
++func go_to_scene(scene_id: String) -> Error:
++	var path := get_scene_path(scene_id)
++	if path.is_empty():
++		push_error("Unknown scene id: %s" % scene_id)
++		return ERR_DOES_NOT_EXIST
++	return get_tree().change_scene_to_file(path)
+
+diff --git a/godot-game/autoload/profile_store.gd b/godot-game/autoload/profile_store.gd
+new file mode 100644
+index 0000000..f1ff4d2
+--- /dev/null
++++ b/godot-game/autoload/profile_store.gd
+@@ -0,0 +1,51 @@
++extends Node
++
++var profile_path := "user://xiaoming_profile_v1.json"
++
++func default_profile() -> Dictionary:
++	return {
++		"schema_version": 1,
++		"player_name": "小明",
++		"coins": 50,
++		"experience": 0,
++		"level": 1,
++		"active_pet_id": "mint_cat",
++		"pets": {
++			"mint_cat": {
++				"name": "薄荷",
++				"equipped_scarf_id": "scarf_default",
++			},
++		},
++		"inventory": {
++			"math_star_badge": 0,
++			"mint_cat_scarf": 1,
++		},
++		"mission_progress": {
++			"math_speed_run_completed": false,
++		},
++	}
++
++func load_profile() -> Dictionary:
++	if not FileAccess.file_exists(profile_path):
++		return default_profile()
++
++	var file := FileAccess.open(profile_path, FileAccess.READ)
++	if file == null:
++		return default_profile()
++
++	var parsed: Variant = JSON.parse_string(file.get_as_text())
++	if typeof(parsed) != TYPE_DICTIONARY:
++		return default_profile()
++
++	return parsed
++
++func save_profile(profile: Dictionary) -> void:
++	var file := FileAccess.open(profile_path, FileAccess.WRITE)
++	if file == null:
++		push_error("Unable to write profile: %s" % profile_path)
++		return
++	file.store_string(JSON.stringify(profile, "\t"))
++
++func delete_profile() -> void:
++	if FileAccess.file_exists(profile_path):
++		DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+
+diff --git a/godot-game/autoload/game_state.gd b/godot-game/autoload/game_state.gd
+new file mode 100644
+index 0000000..e902e3e
+--- /dev/null
++++ b/godot-game/autoload/game_state.gd
+@@ -0,0 +1,61 @@
++extends Node
++
++signal profile_changed(profile: Dictionary)
++
++var profile: Dictionary = {}
++var _profile_store: Node = null
++
++func _ready() -> void:
++	if _profile_store == null:
++		_profile_store = get_node_or_null("/root/ProfileStore")
++	if profile.is_empty() and _profile_store != null:
++		load_profile()
++
++func set_profile_store(store: Node) -> void:
++	_profile_store = store
++
++func load_profile() -> Dictionary:
++	if _profile_store == null:
++		push_error("GameState requires a ProfileStore before loading.")
++		profile = {}
++		return profile
++
++	profile = _profile_store.load_profile()
++	return profile
++
++func award_mission(reward: Dictionary) -> void:
++	if profile.is_empty():
++		load_profile()
++	if profile.is_empty():
++		return
++
++	profile["coins"] = int(profile.get("coins", 0)) + int(reward.get("coins", 0))
++	profile["experience"] = int(profile.get("experience", 0)) + int(reward.get("experience", 0))
++
++	if not profile.has("inventory") or typeof(profile.inventory) != TYPE_DICTIONARY:
++		profile["inventory"] = {}
++
++	var reward_items: Dictionary = reward.get("items", {})
++	for item_id in reward_items:
++		var current_count := int(profile.inventory.get(item_id, 0))
++		profile.inventory[item_id] = current_count + int(reward_items[item_id])
++
++	_profile_store.save_profile(profile)
++	profile_changed.emit(profile)
++
++func equip_pet_item(pet_id: String, item_id: String) -> bool:
++	if profile.is_empty():
++		load_profile()
++	if profile.is_empty():
++		return false
++	if not profile.has("pets") or not profile.pets.has(pet_id):
++		return false
++	if not profile.has("inventory") or int(profile.inventory.get(item_id, 0)) <= 0:
++		return false
++	if item_id != "mint_cat_scarf":
++		return false
++
++	profile.pets[pet_id]["equipped_scarf_id"] = item_id
++	_profile_store.save_profile(profile)
++	profile_changed.emit(profile)
++	return true
+
+diff --git a/godot-game/data/item_catalog.gd b/godot-game/data/item_catalog.gd
+new file mode 100644
+index 0000000..e300c04
+--- /dev/null
++++ b/godot-game/data/item_catalog.gd
+@@ -0,0 +1,27 @@
++extends Node
++
++const ITEMS := {
++	"math_star_badge": {
++		"id": "math_star_badge",
++		"name": "速算星章",
++		"category": "badge",
++		"equip_slot": "",
++		"icon": "res://assets/items/math_star_badge_v1.png",
++	},
++	"mint_cat_scarf": {
++		"id": "mint_cat_scarf",
++		"name": "薄荷彗星围巾",
++		"category": "pet_outfit",
++		"equip_slot": "scarf",
++		"icon": "res://assets/items/mint_comet_scarf_icon_v1.png",
++	},
++}
++
++func get_item(item_id: String) -> Dictionary:
++	return ITEMS.get(item_id, {})
++
++func has_item(item_id: String) -> bool:
++	return ITEMS.has(item_id)
++
++func get_all_items() -> Dictionary:
++	return ITEMS.duplicate(true)
+
+diff --git a/godot-game/scripts/ui/backpack_panel.gd b/godot-game/scripts/ui/backpack_panel.gd
+new file mode 100644
+index 0000000..ab8e1bc
+--- /dev/null
++++ b/godot-game/scripts/ui/backpack_panel.gd
+@@ -0,0 +1,34 @@
++extends Control
++
++var _game_state: Node = null
++var _item_catalog: Node = null
++
++func set_dependencies(game_state: Node, item_catalog: Node) -> void:
++	_game_state = game_state
++	_item_catalog = item_catalog
++
++func get_visible_inventory_items() -> Array:
++	if _game_state == null or _item_catalog == null:
++		return []
++	if _game_state.profile.is_empty():
++		_game_state.load_profile()
++	if not _game_state.profile.has("inventory"):
++		return []
++
++	var visible: Array = []
++	for item_id in _game_state.profile.inventory.keys():
++		var quantity := int(_game_state.profile.inventory[item_id])
++		if quantity <= 0:
++			continue
++		var item: Dictionary = _item_catalog.get_item(item_id)
++		if item.is_empty():
++			continue
++		var entry := item.duplicate(true)
++		entry["quantity"] = quantity
++		visible.append(entry)
++	return visible
++
++func equip_mint_cat_scarf() -> bool:
++	if _game_state == null:
++		return false
++	return _game_state.equip_pet_item("mint_cat", "mint_cat_scarf")
+
+diff --git a/godot-game/scripts/world/moon_base.gd b/godot-game/scripts/world/moon_base.gd
+new file mode 100644
+index 0000000..fd2f105
+--- /dev/null
++++ b/godot-game/scripts/world/moon_base.gd
+@@ -0,0 +1,9 @@
++extends Node2D
++
++func get_ship_target_scene() -> String:
++	return "cockpit"
++
++func enter_ship() -> void:
++	var router := get_node_or_null("/root/SceneRouter")
++	if router != null:
++		router.go_to_scene(get_ship_target_scene())
+
+diff --git a/godot-game/scripts/world/cockpit.gd b/godot-game/scripts/world/cockpit.gd
+new file mode 100644
+index 0000000..bb388cc
+--- /dev/null
++++ b/godot-game/scripts/world/cockpit.gd
+@@ -0,0 +1,17 @@
++extends Node2D
++
++func get_math_planet_target_scene() -> String:
++	return "math_island"
++
++func get_return_target_scene() -> String:
++	return "moon_base"
++
++func enter_math_planet() -> void:
++	var router := get_node_or_null("/root/SceneRouter")
++	if router != null:
++		router.go_to_scene(get_math_planet_target_scene())
++
++func return_to_base() -> void:
++	var router := get_node_or_null("/root/SceneRouter")
++	if router != null:
++		router.go_to_scene(get_return_target_scene())
+
+diff --git a/godot-game/scripts/world/math_island.gd b/godot-game/scripts/world/math_island.gd
+new file mode 100644
+index 0000000..b1d381c
+--- /dev/null
++++ b/godot-game/scripts/world/math_island.gd
+@@ -0,0 +1,17 @@
++extends Node2D
++
++func get_speedrun_target_scene() -> String:
++	return "math_mission"
++
++func get_return_target_scene() -> String:
++	return "cockpit"
++
++func enter_speedrun() -> void:
++	var router := get_node_or_null("/root/SceneRouter")
++	if router != null:
++		router.go_to_scene(get_speedrun_target_scene())
++
++func return_to_cockpit() -> void:
++	var router := get_node_or_null("/root/SceneRouter")
++	if router != null:
++		router.go_to_scene(get_return_target_scene())
+
+diff --git a/godot-game/scenes/main.tscn b/godot-game/scenes/main.tscn
+new file mode 100644
+index 0000000..27f4206
+--- /dev/null
++++ b/godot-game/scenes/main.tscn
+@@ -0,0 +1,3 @@
++[gd_scene format=3 uid="uid://xiaoming_main"]
++
++[node name="Main" type="Node2D"]
+
+diff --git a/godot-game/scenes/world/moon_base.tscn b/godot-game/scenes/world/moon_base.tscn
+new file mode 100644
+index 0000000..de46580
+--- /dev/null
++++ b/godot-game/scenes/world/moon_base.tscn
+@@ -0,0 +1,57 @@
++[gd_scene load_steps=8 format=3 uid="uid://xiaoming_moon_base"]
++
++[ext_resource type="Script" path="res://scripts/world/moon_base.gd" id="1"]
++[ext_resource type="Texture2D" path="res://assets/world/moon_base/moon_base_background_v1.png" id="2"]
++[ext_resource type="Texture2D" path="res://assets/world/moon_base/base_dome_v1.png" id="3"]
++[ext_resource type="Texture2D" path="res://assets/world/moon_base/ship_pad_blue_v1.png" id="4"]
++[ext_resource type="Texture2D" path="res://assets/world/moon_base/ship_yellow_idle_v1.png" id="5"]
++[ext_resource type="Texture2D" path="res://assets/characters/xiaoming/xiaoming_idle_v1.png" id="6"]
++[ext_resource type="Texture2D" path="res://assets/pets/mint_cat/mint_cat_idle_v1.png" id="7"]
++
++[sub_resource type="RectangleShape2D" id="ShipHotspotShape"]
++size = Vector2(300, 230)
++
++[node name="MoonBase" type="Node2D"]
++script = ExtResource("1")
++
++[node name="FarSpace" type="Sprite2D" parent="."]
++position = Vector2(720, 512)
++scale = Vector2(0.91, 1.03)
++texture = ExtResource("2")
++
++[node name="BaseAndShip" type="Node2D" parent="."]
++
++[node name="ShipPad" type="Sprite2D" parent="BaseAndShip"]
++position = Vector2(1045, 760)
++scale = Vector2(0.38, 0.38)
++texture = ExtResource("4")
++
++[node name="BaseDome" type="Sprite2D" parent="BaseAndShip"]
++position = Vector2(610, 575)
++scale = Vector2(0.45, 0.45)
++texture = ExtResource("3")
++
++[node name="YellowShip" type="Sprite2D" parent="BaseAndShip"]
++position = Vector2(1080, 615)
++scale = Vector2(0.32, 0.32)
++texture = ExtResource("5")
++
++[node name="ShipHotspot" type="Area2D" parent="BaseAndShip"]
++position = Vector2(1080, 615)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseAndShip/ShipHotspot"]
++shape = SubResource("ShipHotspotShape")
++
++[node name="CharacterLayer" type="Node2D" parent="."]
++
++[node name="Xiaoming" type="Sprite2D" parent="CharacterLayer"]
++position = Vector2(585, 850)
++scale = Vector2(0.18, 0.18)
++texture = ExtResource("6")
++
++[node name="MintCat" type="Sprite2D" parent="CharacterLayer"]
++position = Vector2(735, 845)
++scale = Vector2(0.17, 0.17)
++texture = ExtResource("7")
++
++[node name="UI" type="CanvasLayer" parent="."]
+
+diff --git a/godot-game/scenes/world/cockpit.tscn b/godot-game/scenes/world/cockpit.tscn
+new file mode 100644
+index 0000000..ea09c13
+--- /dev/null
++++ b/godot-game/scenes/world/cockpit.tscn
+@@ -0,0 +1,61 @@
++[gd_scene load_steps=9 format=3 uid="uid://xiaoming_cockpit"]
++
++[ext_resource type="Script" path="res://scripts/world/cockpit.gd" id="1"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/backgrounds/space_outside.png" id="2"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/panoramic_window_frame.png" id="3"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/planet_math_blue.png" id="4"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/planet_pinyin_orange.png" id="5"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/control_console.png" id="6"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/characters/xiaoming_driving.png" id="7"]
++[ext_resource type="Texture2D" path="res://assets/world/cockpit/characters/mint_cat_copilot.png" id="8"]
++
++[sub_resource type="CircleShape2D" id="MathPlanetShape"]
++radius = 105.0
++
++[node name="Cockpit" type="Node2D"]
++script = ExtResource("1")
++
++[node name="SpaceOutside" type="Sprite2D" parent="."]
++position = Vector2(720, 310)
++scale = Vector2(2.4, 1.65)
++texture = ExtResource("2")
++
++[node name="WindowFrame" type="Sprite2D" parent="."]
++position = Vector2(720, 350)
++scale = Vector2(2.25, 1.7)
++texture = ExtResource("3")
++
++[node name="Planets" type="Node2D" parent="."]
++
++[node name="MathPlanet" type="Sprite2D" parent="Planets"]
++position = Vector2(445, 310)
++scale = Vector2(0.7, 0.7)
++texture = ExtResource("4")
++
++[node name="MathPlanetHotspot" type="Area2D" parent="Planets"]
++position = Vector2(445, 310)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Planets/MathPlanetHotspot"]
++shape = SubResource("MathPlanetShape")
++
++[node name="PinyinPlanet" type="Sprite2D" parent="Planets"]
++position = Vector2(980, 315)
++scale = Vector2(0.68, 0.68)
++texture = ExtResource("5")
++
++[node name="Console" type="Sprite2D" parent="."]
++position = Vector2(720, 730)
++scale = Vector2(1.05, 1.05)
++texture = ExtResource("6")
++
++[node name="Xiaoming" type="Sprite2D" parent="."]
++position = Vector2(560, 760)
++scale = Vector2(0.58, 0.58)
++texture = ExtResource("7")
++
++[node name="MintCat" type="Sprite2D" parent="."]
++position = Vector2(880, 760)
++scale = Vector2(0.55, 0.55)
++texture = ExtResource("8")
++
++[node name="UI" type="CanvasLayer" parent="."]
+
+diff --git a/godot-game/scenes/world/math_island.tscn b/godot-game/scenes/world/math_island.tscn
+new file mode 100644
+index 0000000..4c07501
+--- /dev/null
++++ b/godot-game/scenes/world/math_island.tscn
+@@ -0,0 +1,60 @@
++[gd_scene load_steps=8 format=3 uid="uid://xiaoming_math_island"]
++
++[ext_resource type="Script" path="res://scripts/world/math_island.gd" id="1"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/props/math_floating_island_main.png" id="2"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/props/speedrun_entrance.png" id="3"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/locks/locked_pedestal_simple.png" id="4"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/props/number_crystal_tree.png" id="5"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/characters/xiaoming/xiaoming_point.png" id="6"]
++[ext_resource type="Texture2D" path="res://assets/world/math_island/characters/mint_cat/mint_cat_sit.png" id="7"]
++
++[sub_resource type="RectangleShape2D" id="SpeedrunHotspotShape"]
++size = Vector2(250, 260)
++
++[node name="MathIsland" type="Node2D"]
++script = ExtResource("1")
++
++[node name="IslandRoot" type="Node2D" parent="."]
++
++[node name="MainIsland" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(720, 620)
++scale = Vector2(1.35, 1.35)
++texture = ExtResource("2")
++
++[node name="SpeedrunEntrance" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(720, 390)
++scale = Vector2(0.7, 0.7)
++texture = ExtResource("3")
++
++[node name="SpeedrunHotspot" type="Area2D" parent="IslandRoot"]
++position = Vector2(720, 390)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="IslandRoot/SpeedrunHotspot"]
++shape = SubResource("SpeedrunHotspotShape")
++
++[node name="LockedPedestalA" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(430, 570)
++scale = Vector2(0.58, 0.58)
++texture = ExtResource("4")
++
++[node name="LockedPedestalB" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(1010, 570)
++scale = Vector2(0.58, 0.58)
++texture = ExtResource("4")
++
++[node name="NumberCrystalTree" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(1030, 395)
++scale = Vector2(0.45, 0.45)
++texture = ExtResource("5")
++
++[node name="Xiaoming" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(565, 710)
++scale = Vector2(0.45, 0.45)
++texture = ExtResource("6")
++
++[node name="MintCat" type="Sprite2D" parent="IslandRoot"]
++position = Vector2(845, 730)
++scale = Vector2(0.45, 0.45)
++texture = ExtResource("7")
++
++[node name="UI" type="CanvasLayer" parent="."]
+
+diff --git a/godot-game/tests/test_scene_router.gd b/godot-game/tests/test_scene_router.gd
+new file mode 100644
+index 0000000..5b871a9
+--- /dev/null
++++ b/godot-game/tests/test_scene_router.gd
+@@ -0,0 +1,40 @@
++extends SceneTree
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var script := load("res://autoload/scene_router.gd")
++	if script == null:
++		push_error("Expected res://autoload/scene_router.gd to exist.")
++		quit(1)
++		return
++
++	var router := Node.new()
++	router.set_script(script)
++	get_root().add_child(router)
++
++	_assert_equal(
++		router.get_scene_path("moon_base"),
++		"res://scenes/world/moon_base.tscn",
++		"moon_base route"
++	)
++	_assert_equal(
++		router.get_scene_path("cockpit"),
++		"res://scenes/world/cockpit.tscn",
++		"cockpit route"
++	)
++	_assert_equal(
++		router.get_scene_path("missing"),
++		"",
++		"unknown route"
++	)
++
++	router.queue_free()
++	print("test_scene_router: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_scene_router.gd.uid b/godot-game/tests/test_scene_router.gd.uid
+new file mode 100644
+index 0000000..ecbfe08
+--- /dev/null
++++ b/godot-game/tests/test_scene_router.gd.uid
+@@ -0,0 +1 @@
++uid://bdsvucn4xef35
+
+diff --git a/godot-game/tests/test_profile_store.gd b/godot-game/tests/test_profile_store.gd
+new file mode 100644
+index 0000000..d064035
+--- /dev/null
++++ b/godot-game/tests/test_profile_store.gd
+@@ -0,0 +1,49 @@
++extends SceneTree
++
++const TEST_PROFILE_PATH := "user://test_xiaoming_profile_store_v1.json"
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var script := load("res://autoload/profile_store.gd")
++	if script == null:
++		push_error("Expected res://autoload/profile_store.gd to exist.")
++		quit(1)
++		return
++
++	var store := Node.new()
++	store.set_script(script)
++	store.profile_path = TEST_PROFILE_PATH
++	get_root().add_child(store)
++	store.delete_profile()
++
++	var profile: Dictionary = store.default_profile()
++	_assert_equal(profile.schema_version, 1, "schema version")
++	_assert_equal(profile.player_name, "小明", "player name")
++	_assert_equal(profile.coins, 50, "starting coins")
++	_assert_equal(profile.experience, 0, "starting experience")
++	_assert_equal(profile.active_pet_id, "mint_cat", "active pet")
++	_assert_equal(profile.pets.mint_cat.name, "薄荷", "mint cat name")
++	_assert_equal(profile.pets.mint_cat.equipped_scarf_id, "scarf_default", "default scarf")
++	_assert_equal(profile.inventory.math_star_badge, 0, "starting badge count")
++	_assert_equal(profile.inventory.mint_cat_scarf, 1, "starting scarf count")
++	_assert_equal(profile.mission_progress.math_speed_run_completed, false, "mission progress")
++
++	profile.coins = 77
++	store.save_profile(profile)
++	var loaded: Dictionary = store.load_profile()
++	_assert_equal(loaded.coins, 77, "saved coins reload")
++
++	store.delete_profile()
++	var fallback: Dictionary = store.load_profile()
++	_assert_equal(fallback.coins, 50, "missing profile falls back to default")
++
++	store.queue_free()
++	print("test_profile_store: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_game_state_rewards.gd b/godot-game/tests/test_game_state_rewards.gd
+new file mode 100644
+index 0000000..363eae2
+--- /dev/null
++++ b/godot-game/tests/test_game_state_rewards.gd
+@@ -0,0 +1,60 @@
++extends SceneTree
++
++const TEST_PROFILE_PATH := "user://test_xiaoming_rewards_v1.json"
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var store_script := load("res://autoload/profile_store.gd")
++	var state_script := load("res://autoload/game_state.gd")
++	if store_script == null:
++		push_error("Expected res://autoload/profile_store.gd to exist.")
++		quit(1)
++		return
++	if state_script == null:
++		push_error("Expected res://autoload/game_state.gd to exist.")
++		quit(1)
++		return
++
++	var store := Node.new()
++	store.set_script(store_script)
++	store.profile_path = TEST_PROFILE_PATH
++	get_root().add_child(store)
++	store.delete_profile()
++	store.save_profile(store.default_profile())
++
++	var game_state := Node.new()
++	game_state.set_script(state_script)
++	game_state.set_profile_store(store)
++	get_root().add_child(game_state)
++	game_state.load_profile()
++
++	game_state.award_mission({
++		"coins": 20,
++		"experience": 10,
++		"items": {
++			"math_star_badge": 1
++		}
++	})
++
++	var profile: Dictionary = game_state.profile
++	_assert_equal(profile.coins, 70, "coins after reward")
++	_assert_equal(profile.experience, 10, "experience after reward")
++	_assert_equal(profile.inventory.math_star_badge, 1, "badge after reward")
++	_assert_equal(profile.inventory.mint_cat_scarf, 1, "scarf remains")
++
++	var reloaded: Dictionary = store.load_profile()
++	_assert_equal(reloaded.coins, 70, "reward persisted coins")
++	_assert_equal(reloaded.inventory.math_star_badge, 1, "reward persisted badge")
++
++	game_state.queue_free()
++	store.delete_profile()
++	store.queue_free()
++	print("test_game_state_rewards: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_item_catalog.gd b/godot-game/tests/test_item_catalog.gd
+new file mode 100644
+index 0000000..113e881
+--- /dev/null
++++ b/godot-game/tests/test_item_catalog.gd
+@@ -0,0 +1,41 @@
++extends SceneTree
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var script := load("res://data/item_catalog.gd")
++	if script == null:
++		push_error("Expected res://data/item_catalog.gd to exist.")
++		quit(1)
++		return
++
++	var catalog := Node.new()
++	catalog.set_script(script)
++	get_root().add_child(catalog)
++
++	var badge: Dictionary = catalog.get_item("math_star_badge")
++	_assert_equal(badge.id, "math_star_badge", "badge id")
++	_assert_equal(badge.name, "速算星章", "badge name")
++	_assert_equal(badge.category, "badge", "badge category")
++	_assert_equal(badge.equip_slot, "", "badge equip slot")
++	_assert_equal(badge.icon, "res://assets/items/math_star_badge_v1.png", "badge icon")
++	_assert_equal(FileAccess.file_exists(badge.icon), true, "badge icon exists")
++
++	var scarf: Dictionary = catalog.get_item("mint_cat_scarf")
++	_assert_equal(scarf.id, "mint_cat_scarf", "scarf id")
++	_assert_equal(scarf.name, "薄荷彗星围巾", "scarf name")
++	_assert_equal(scarf.category, "pet_outfit", "scarf category")
++	_assert_equal(scarf.equip_slot, "scarf", "scarf equip slot")
++	_assert_equal(scarf.icon, "res://assets/items/mint_comet_scarf_icon_v1.png", "scarf icon")
++	_assert_equal(FileAccess.file_exists(scarf.icon), true, "scarf icon exists")
++	_assert_equal(catalog.has_item("missing_item"), false, "missing item")
++
++	catalog.queue_free()
++	print("test_item_catalog: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_game_state_pet_equipment.gd b/godot-game/tests/test_game_state_pet_equipment.gd
+new file mode 100644
+index 0000000..8b44942
+--- /dev/null
++++ b/godot-game/tests/test_game_state_pet_equipment.gd
+@@ -0,0 +1,60 @@
++extends SceneTree
++
++const TEST_PROFILE_PATH := "user://test_xiaoming_pet_equipment_v1.json"
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var store_script := load("res://autoload/profile_store.gd")
++	var state_script := load("res://autoload/game_state.gd")
++	if store_script == null or state_script == null:
++		push_error("Expected profile and game state scripts to exist.")
++		quit(1)
++		return
++
++	var store := Node.new()
++	store.set_script(store_script)
++	store.profile_path = TEST_PROFILE_PATH
++	get_root().add_child(store)
++	store.delete_profile()
++	store.save_profile(store.default_profile())
++
++	var game_state := Node.new()
++	game_state.set_script(state_script)
++	game_state.set_profile_store(store)
++	get_root().add_child(game_state)
++	game_state.load_profile()
++	if not game_state.has_method("equip_pet_item"):
++		push_error("Expected GameState.equip_pet_item() to exist.")
++		quit(1)
++		return
++
++	var equipped: bool = game_state.equip_pet_item("mint_cat", "mint_cat_scarf")
++	_assert_equal(equipped, true, "equip scarf succeeds")
++	_assert_equal(
++		game_state.profile.pets.mint_cat.equipped_scarf_id,
++		"mint_cat_scarf",
++		"scarf saved in active profile"
++	)
++
++	var reloaded: Dictionary = store.load_profile()
++	_assert_equal(
++		reloaded.pets.mint_cat.equipped_scarf_id,
++		"mint_cat_scarf",
++		"scarf persisted"
++	)
++
++	var blocked: bool = game_state.equip_pet_item("mint_cat", "missing_item")
++	_assert_equal(blocked, false, "missing inventory item blocked")
++
++	game_state.queue_free()
++	store.delete_profile()
++	store.queue_free()
++	print("test_game_state_pet_equipment: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_backpack_panel.gd b/godot-game/tests/test_backpack_panel.gd
+new file mode 100644
+index 0000000..228e15a
+--- /dev/null
++++ b/godot-game/tests/test_backpack_panel.gd
+@@ -0,0 +1,67 @@
++extends SceneTree
++
++const TEST_PROFILE_PATH := "user://test_xiaoming_backpack_panel_v1.json"
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	var store_script := load("res://autoload/profile_store.gd")
++	var state_script := load("res://autoload/game_state.gd")
++	var catalog_script := load("res://data/item_catalog.gd")
++	var panel_script := load("res://scripts/ui/backpack_panel.gd")
++	if store_script == null or state_script == null or catalog_script == null or panel_script == null:
++		push_error("Expected profile, game state, item catalog, and backpack panel scripts to exist.")
++		quit(1)
++		return
++
++	var store := Node.new()
++	store.set_script(store_script)
++	store.profile_path = TEST_PROFILE_PATH
++	get_root().add_child(store)
++	store.delete_profile()
++	var profile: Dictionary = store.default_profile()
++	profile.inventory.math_star_badge = 0
++	profile.inventory.mint_cat_scarf = 1
++	store.save_profile(profile)
++
++	var game_state := Node.new()
++	game_state.set_script(state_script)
++	game_state.set_profile_store(store)
++	get_root().add_child(game_state)
++	game_state.load_profile()
++
++	var catalog := Node.new()
++	catalog.set_script(catalog_script)
++	get_root().add_child(catalog)
++
++	var panel := Control.new()
++	panel.set_script(panel_script)
++	panel.set_dependencies(game_state, catalog)
++	get_root().add_child(panel)
++
++	var items: Array = panel.get_visible_inventory_items()
++	_assert_equal(items.size(), 1, "visible inventory count")
++	_assert_equal(items[0].id, "mint_cat_scarf", "visible scarf id")
++	_assert_equal(items[0].quantity, 1, "visible scarf quantity")
++
++	var equipped: bool = panel.equip_mint_cat_scarf()
++	_assert_equal(equipped, true, "panel equips scarf")
++	_assert_equal(
++		game_state.profile.pets.mint_cat.equipped_scarf_id,
++		"mint_cat_scarf",
++		"panel equip updates profile"
++	)
++
++	panel.queue_free()
++	catalog.queue_free()
++	game_state.queue_free()
++	store.delete_profile()
++	store.queue_free()
++	print("test_backpack_panel: PASS")
++	quit(0)
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> void:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
+
+diff --git a/godot-game/tests/test_world_scenes.gd b/godot-game/tests/test_world_scenes.gd
+new file mode 100644
+index 0000000..6220e03
+--- /dev/null
++++ b/godot-game/tests/test_world_scenes.gd
+@@ -0,0 +1,69 @@
++extends SceneTree
++
++func _init() -> void:
++	call_deferred("_run")
++
++func _run() -> void:
++	if not _assert_equal(
++		ProjectSettings.get_setting("application/run/main_scene"),
++		"res://scenes/world/moon_base.tscn",
++		"default main scene"
++	):
++		return
++	if not _check_scene(
++		"res://scenes/world/moon_base.tscn",
++		"MoonBase",
++		["FarSpace", "BaseAndShip/YellowShip", "BaseAndShip/ShipHotspot", "CharacterLayer/Xiaoming", "CharacterLayer/MintCat", "UI"],
++		"get_ship_target_scene",
++		"cockpit"
++	):
++		return
++	if not _check_scene(
++		"res://scenes/world/cockpit.tscn",
++		"Cockpit",
++		["SpaceOutside", "Planets/MathPlanet", "Planets/MathPlanetHotspot", "Planets/PinyinPlanet", "UI"],
++		"get_math_planet_target_scene",
++		"math_island"
++	):
++		return
++	if not _check_scene(
++		"res://scenes/world/math_island.tscn",
++		"MathIsland",
++		["IslandRoot/MainIsland", "IslandRoot/SpeedrunEntrance", "IslandRoot/SpeedrunHotspot", "IslandRoot/LockedPedestalA", "UI"],
++		"get_speedrun_target_scene",
++		"math_mission"
++	):
++		return
++	print("test_world_scenes: PASS")
++	quit(0)
++
++func _check_scene(path: String, expected_name: String, required_nodes: Array, method_name: String, expected_target: String) -> bool:
++	var packed: PackedScene = load(path)
++	if packed == null:
++		push_error("Expected scene to load: %s" % path)
++		quit(1)
++		return false
++	var scene := packed.instantiate()
++	get_root().add_child(scene)
++	if not _assert_equal(scene.name, expected_name, "%s root name" % expected_name):
++		return false
++	for node_path in required_nodes:
++		if scene.get_node_or_null(node_path) == null:
++			push_error("%s missing required node: %s" % [expected_name, node_path])
++			quit(1)
++			return false
++	if not scene.has_method(method_name):
++		push_error("%s missing method: %s" % [expected_name, method_name])
++		quit(1)
++		return false
++	if not _assert_equal(scene.call(method_name), expected_target, "%s target" % method_name):
++		return false
++	scene.queue_free()
++	return true
++
++func _assert_equal(actual: Variant, expected: Variant, label: String) -> bool:
++	if actual != expected:
++		push_error("%s expected %s but got %s" % [label, str(expected), str(actual)])
++		quit(1)
++		return false
++	return true
+
+diff --git a/godot-game/docs/asset-contract.md b/godot-game/docs/asset-contract.md
+new file mode 100644
+index 0000000..eb92302
+--- /dev/null
++++ b/godot-game/docs/asset-contract.md
+@@ -0,0 +1,53 @@
++# 小明乐园 Godot 素材契约 v1
++
++> 所有运行时图片位于 `godot-game/assets/`。原始未去背渲染稿保留在项目根目录的 `generated-source-renders/`，Godot 场景不得直接引用这些原图。
++
++## 引擎约束
++
++- 逻辑画布：1440×1024，16:10。
++- 世界场景：`Node2D` + `Parallax2D` / `ParallaxBackground`。
++- 固定 HUD、背包、任务面板：`CanvasLayer`。
++- 角色和世界道具：`Sprite2D`。
++- 交互热点：独立 `Area2D` 与 `CollisionShape2D`，不依赖图片透明边缘。
++- 光源方向：当前所有独立物体默认参考左上方柔和主光；替换新图时保持一致。
++- 透明资产：已从生成图的棋盘背景自动清理，正式版请人工检查白边与发光边缘。
++
++## 资产表
++
++| Asset ID | 文件 | 输出尺寸(px) | 锚点 | 场景层 | 可交互 | 备注 |
++| --- | --- | ---: | --- | --- | --- | --- |
++| `moon_base_background` | `world/moon_base/moon_base_background_v1.png` | 1586×992 | top-left | FarSpace + MoonGround | 否 | 完整背景层；不透明。后续建议拆分星空、远景月面、前景月岩三层以形成更明显的视差。 |
++| `moon_base_dome` | `world/moon_base/base_dome_v1.png` | 1379×796 | bottom-center | BaseAndShip | 否 | 透明切图；可作为中央偏后基地建筑。建议再配置独立投影节点。 |
++| `ship_yellow_idle` | `world/moon_base/ship_yellow_idle_v1.png` | 1281×887 | bottom-center | BaseAndShip | 是 | 透明切图；主入口。Godot 中另建 ShipHotspot Area2D，不要直接依赖图片边缘点击。 |
++| `ship_pad_blue` | `world/moon_base/ship_pad_blue_v1.png` | 1137×816 | center | BaseAndShip | 否 | 透明切图；飞船放在其上方，停泊坪 Z-index 低于飞船。 |
++| `task_board` | `world/moon_base/task_board_v1.png` | 1052×1337 | bottom-center | BaseAndShip | 是 | 透明切图；中央紫色空白区域可在 Godot 使用 Control 覆盖动态任务文字。 |
++| `xiaoming_idle` | `characters/xiaoming/xiaoming_idle_v1.png` | 527×1271 | bottom-center | CharacterLayer | 否 | 透明切图；第一期为静态 Sprite2D。后续需要独立 idle/walk/cheer 动作帧。 |
++| `mint_cat_idle` | `pets/mint_cat/mint_cat_idle_v1.png` | 763×985 | bottom-center | CharacterLayer | 否 | 透明切图；当前为无围巾版本。围巾装备暂仅有背包图标，后续需生成或绘制同尺寸穿戴版/叠层围巾。 |
++| `math_star_badge` | `items/math_star_badge_v1.png` | 921×957 | center | CanvasLayer / Backpack | 否 | 透明切图；背包与结算奖励可直接使用。 |
++| `mint_comet_scarf_icon` | `items/mint_comet_scarf_icon_v1.png` | 904×991 | center | CanvasLayer / Backpack | 否 | 透明切图；这是背包图标，不能直接叠在猫身上作为装备贴图。 |
++
++## 推荐节点放置
++
++```text
++MoonBase (Node2D)
++  FarSpace (Sprite2D)                  <- moon_base_background_v1.png
++  BaseAndShip (Node2D)
++    ShipPad (Sprite2D)                 <- ship_pad_blue_v1.png
++    BaseDome (Sprite2D)                <- base_dome_v1.png
++    YellowShip (Sprite2D)              <- ship_yellow_idle_v1.png
++    ShipHotspot (Area2D)
++    TaskBoard (Sprite2D)               <- task_board_v1.png
++  CharacterLayer (Node2D)
++    Xiaoming (Sprite2D)                <- xiaoming_idle_v1.png
++    MintCat (Sprite2D)                 <- mint_cat_idle_v1.png
++  UI (CanvasLayer)
++    BackpackPanel (Control)
++      MathBadge (TextureRect)          <- math_star_badge_v1.png
++      MintScarfIcon (TextureRect)      <- mint_comet_scarf_icon_v1.png
++```
++
++## 当前缺口
++
++1. 围巾只有背包图标，不能当作宠物身体上的独立穿戴层。
++2. 月球背景是整张底图，景深效果有限；后续要拆为星空、远景、月面、前景四层。
++3. 角色和宠物只有待机单帧；交互感需要后续追加 idle / walk / cheer 动画帧。
+
+diff --git a/godot-game/docs/asset-manifest.json b/godot-game/docs/asset-manifest.json
+new file mode 100644
+index 0000000..cb21288
+--- /dev/null
++++ b/godot-game/docs/asset-manifest.json
+@@ -0,0 +1,265 @@
++{
++  "pack_id": "xiaoming-godot-assets-v1",
++  "generated_at_utc": "2026-06-27T04:12:18Z",
++  "logic_canvas": {
++    "width": 1440,
++    "height": 1024,
++    "aspect": "16:10"
++  },
++  "assets": [
++    {
++      "id": "moon_base_background",
++      "name": "月球基地背景底图",
++      "kind": "background",
++      "anchor": "top-left",
++      "scene_layer": "FarSpace + MoonGround",
++      "interactive": false,
++      "notes": "完整背景层；不透明。后续建议拆分星空、远景月面、前景月岩三层以形成更明显的视差。",
++      "source_render": "generated-source-renders/科幻月球景观背景.png",
++      "file": "assets/world/moon_base/moon_base_background_v1.png",
++      "source_size": [
++        1586,
++        992
++      ],
++      "output_size": [
++        1586,
++        992
++      ],
++      "output_mode": "RGB",
++      "crop_from_source": [
++        0,
++        0,
++        1586,
++        992
++      ]
++    },
++    {
++      "id": "moon_base_dome",
++      "name": "玻璃穹顶月球基地",
++      "kind": "world-prop",
++      "anchor": "bottom-center",
++      "scene_layer": "BaseAndShip",
++      "interactive": false,
++      "notes": "透明切图；可作为中央偏后基地建筑。建议再配置独立投影节点。",
++      "source_render": "generated-source-renders/未来月球基地圆顶站.png",
++      "file": "assets/world/moon_base/base_dome_v1.png",
++      "source_size": [
++        1448,
++        1086
++      ],
++      "output_size": [
++        1379,
++        796
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        27,
++        143,
++        1406,
++        939
++      ]
++    },
++    {
++      "id": "ship_yellow_idle",
++      "name": "黄色主飞船",
++      "kind": "world-prop",
++      "anchor": "bottom-center",
++      "scene_layer": "BaseAndShip",
++      "interactive": true,
++      "notes": "透明切图；主入口。Godot 中另建 ShipHotspot Area2D，不要直接依赖图片边缘点击。",
++      "source_render": "generated-source-renders/未来圆形飞船插图.png",
++      "file": "assets/world/moon_base/ship_yellow_idle_v1.png",
++      "source_size": [
++        1448,
++        1086
++      ],
++      "output_size": [
++        1281,
++        887
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        103,
++        105,
++        1384,
++        992
++      ]
++    },
++    {
++      "id": "ship_pad_blue",
++      "name": "蓝色发光停泊坪",
++      "kind": "world-prop",
++      "anchor": "center",
++      "scene_layer": "BaseAndShip",
++      "interactive": false,
++      "notes": "透明切图；飞船放在其上方，停泊坪 Z-index 低于飞船。",
++      "source_render": "generated-source-renders/未来传送平台.png",
++      "file": "assets/world/moon_base/ship_pad_blue_v1.png",
++      "source_size": [
++        1254,
++        1254
++      ],
++      "output_size": [
++        1137,
++        816
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        57,
++        231,
++        1194,
++        1047
++      ]
++    },
++    {
++      "id": "task_board",
++      "name": "任务看板 / 荣誉墙",
++      "kind": "world-prop",
++      "anchor": "bottom-center",
++      "scene_layer": "BaseAndShip",
++      "interactive": true,
++      "notes": "透明切图；中央紫色空白区域可在 Godot 使用 Control 覆盖动态任务文字。",
++      "source_render": "generated-source-renders/未来科技通知板.png",
++      "file": "assets/world/moon_base/task_board_v1.png",
++      "source_size": [
++        1086,
++        1448
++      ],
++      "output_size": [
++        1052,
++        1337
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        17,
++        57,
++        1069,
++        1394
++      ]
++    },
++    {
++      "id": "xiaoming_idle",
++      "name": "小明宇航员待机立绘",
++      "kind": "character",
++      "anchor": "bottom-center",
++      "scene_layer": "CharacterLayer",
++      "interactive": false,
++      "notes": "透明切图；第一期为静态 Sprite2D。后续需要独立 idle/walk/cheer 动作帧。",
++      "source_render": "generated-source-renders/宇航员少年形象.png",
++      "file": "assets/characters/xiaoming/xiaoming_idle_v1.png",
++      "source_size": [
++        1086,
++        1448
++      ],
++      "output_size": [
++        527,
++        1271
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        265,
++        85,
++        792,
++        1356
++      ]
++    },
++    {
++      "id": "mint_cat_idle",
++      "name": "薄荷绿太空猫待机立绘",
++      "kind": "character",
++      "anchor": "bottom-center",
++      "scene_layer": "CharacterLayer",
++      "interactive": false,
++      "notes": "透明切图；当前为无围巾版本。围巾装备暂仅有背包图标，后续需生成或绘制同尺寸穿戴版/叠层围巾。",
++      "source_render": "generated-source-renders/可爱未来风的猫咪角色.png",
++      "file": "assets/pets/mint_cat/mint_cat_idle_v1.png",
++      "source_size": [
++        1254,
++        1254
++      ],
++      "output_size": [
++        763,
++        985
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        287,
++        116,
++        1050,
++        1101
++      ]
++    },
++    {
++      "id": "math_star_badge",
++      "name": "速算星章",
++      "kind": "item-icon",
++      "anchor": "center",
++      "scene_layer": "CanvasLayer / Backpack",
++      "interactive": false,
++      "notes": "透明切图；背包与结算奖励可直接使用。",
++      "source_render": "generated-source-renders/星际数学徽章.png",
++      "file": "assets/items/math_star_badge_v1.png",
++      "source_size": [
++        1254,
++        1254
++      ],
++      "output_size": [
++        921,
++        957
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        170,
++        139,
++        1091,
++        1096
++      ]
++    },
++    {
++      "id": "mint_comet_scarf_icon",
++      "name": "薄荷彗星围巾图标",
++      "kind": "item-icon",
++      "anchor": "center",
++      "scene_layer": "CanvasLayer / Backpack",
++      "interactive": false,
++      "notes": "透明切图；这是背包图标，不能直接叠在猫身上作为装备贴图。",
++      "source_render": "generated-source-renders/薄荷绿星星围巾图标.png",
++      "file": "assets/items/mint_comet_scarf_icon_v1.png",
++      "source_size": [
++        1254,
++        1254
++      ],
++      "output_size": [
++        904,
++        991
++      ],
++      "output_mode": "RGBA",
++      "crop_from_source": [
++        181,
++        115,
++        1085,
++        1106
++      ]
++    }
++  ],
++  "known_gaps": [
++    {
++      "asset_id": "mint_cat_scarf_worn",
++      "needed_for": "宠物围巾实际穿戴表现",
++      "recommended_output": "与 mint_cat_idle_v1.png 使用相同画布尺寸、相同 bottom-center 锚点的透明围巾叠层，或完整穿戴版宠物立绘。",
++      "current_status": "未生成；现有围巾文件仅为背包图标。"
++    },
++    {
++      "asset_id": "parallax_layers",
++      "needed_for": "明显伪 3D 景深",
++      "recommended_output": "把背景拆分为 star_sky / distant_planets / moon_ground / foreground_rocks 四张独立图。",
++      "current_status": "当前背景是单张完整底图，可先作为占位层使用。"
++    },
++    {
++      "asset_id": "character_animation_frames",
++      "needed_for": "人物与宠物待机/行走动画",
++      "recommended_output": "每个动作输出 4-8 帧或使用 Spine/骨骼绑定。",
++      "current_status": "当前人物和宠物各只有一张静态待机立绘。"
++    }
++  ]
++}
+\ No newline at end of file
+
+diff --git a/godot-game/assets/README.md b/godot-game/assets/README.md
+new file mode 100644
+index 0000000..800221a
+--- /dev/null
++++ b/godot-game/assets/README.md
+@@ -0,0 +1,23 @@
++# 小明乐园 Godot 素材包 v1
++
++本目录是第一期 Godot 垂直切片使用的基础美术资产。
++
++## 直接可用的运行时素材
++
++- `world/moon_base/moon_base_background_v1.png`：月球基地背景底图。
++- `world/moon_base/base_dome_v1.png`：玻璃穹顶基地建筑。
++- `world/moon_base/ship_yellow_idle_v1.png`：黄色主飞船。
++- `world/moon_base/ship_pad_blue_v1.png`：蓝色发光停泊坪。
++- `world/moon_base/task_board_v1.png`：左侧任务看板 / 荣誉墙。
++- `characters/xiaoming/xiaoming_idle_v1.png`：小明待机立绘。
++- `pets/mint_cat/mint_cat_idle_v1.png`：薄荷绿太空猫待机立绘。
++- `items/math_star_badge_v1.png`：速算星章。
++- `items/mint_comet_scarf_icon_v1.png`：薄荷彗星围巾背包图标。
++
++## 使用规则
++
++1. 世界道具与角色都用 `Sprite2D`；锚点按 `docs/asset-contract.md` 设置。
++2. 飞船点击必须使用独立 `Area2D + CollisionShape2D`，不要靠图片像素点击。
++3. 看板上的动态文案使用 Godot `Control` 覆盖在面板中央，不能把文案烘焙进图片。
++4. 这批素材已经进行棋盘背景去除并输出 RGBA PNG；边缘是自动去背结果，正式商用前建议美术做一次边缘精修。
++5. `mint_comet_scarf_icon_v1.png` 仅用于背包图标。宠物穿戴效果还需要新增 `mint_cat_idle_scarf_v1.png` 或同尺寸的围巾叠层贴图。
+

@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://xiaoming_cockpit"]
+
+[ext_resource type="Script" path="res://scripts/world/cockpit.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/backgrounds/space_outside.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/panoramic_window_frame.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/planet_math_blue.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/planet_pinyin_orange.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/props/control_console.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/characters/xiaoming_driving.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/cockpit/characters/mint_cat_copilot.png" id="8"]
+
+[sub_resource type="CircleShape2D" id="MathPlanetShape"]
+radius = 105.0
+
+[node name="Cockpit" type="Node2D"]
+script = ExtResource("1")
+
+[node name="SpaceOutside" type="Sprite2D" parent="."]
+position = Vector2(720, 310)
+scale = Vector2(2.4, 1.65)
+texture = ExtResource("2")
+
+[node name="WindowFrame" type="Sprite2D" parent="."]
+position = Vector2(720, 350)
+scale = Vector2(2.25, 1.7)
+texture = ExtResource("3")
+
+[node name="Planets" type="Node2D" parent="."]
+
+[node name="MathPlanet" type="Sprite2D" parent="Planets"]
+position = Vector2(445, 310)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4")
+
+[node name="MathPlanetHotspot" type="Area2D" parent="Planets"]
+position = Vector2(445, 310)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planets/MathPlanetHotspot"]
+shape = SubResource("MathPlanetShape")
+
+[node name="PinyinPlanet" type="Sprite2D" parent="Planets"]
+position = Vector2(980, 315)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("5")
+
+[node name="Console" type="Sprite2D" parent="."]
+position = Vector2(720, 730)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6")
+
+[node name="Xiaoming" type="Sprite2D" parent="."]
+position = Vector2(560, 760)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("7")
+
+[node name="MintCat" type="Sprite2D" parent="."]
+position = Vector2(880, 760)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8")
+
+[node name="UI" type="CanvasLayer" parent="."]

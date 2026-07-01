@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://xiaoming_mission_result"]
+
+[ext_resource type="Script" path="res://scripts/missions/mission_result.gd" id="1"]
+
+[node name="MissionResult" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1440.0
+offset_bottom = 1024.0
+color = Color(0.22, 0.12, 0.28, 1)
+
+[node name="ResultCard" type="ColorRect" parent="."]
+offset_left = 300.0
+offset_top = 210.0
+offset_right = 1140.0
+offset_bottom = 765.0
+color = Color(0.97, 0.86, 0.54, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
